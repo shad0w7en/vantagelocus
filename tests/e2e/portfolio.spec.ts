@@ -215,6 +215,7 @@ test.describe('without JavaScript', () => {
 test('thank-you page confirms the enquiry, links home and is not indexed', async ({ page }) => {
   await page.goto('/thanks/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thank you');
+  await expect(page.locator('main')).toContainText('write to uttamyadav2403@gmail.com.');
   await expect(page.getByRole('link', { name: /Back to the portfolio/ })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
@@ -223,6 +224,7 @@ test('enquiry error page offers email and a way back, and is not indexed', async
   await page.goto('/enquiry-error/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('not sent');
   await expect(page.locator('a[href="mailto:uttamyadav2403@gmail.com"]')).toBeVisible();
+  await expect(page.locator('main')).toContainText('write to uttamyadav2403@gmail.com.');
   await expect(page.getByRole('link', { name: /Back to the enquiry form/ })).toHaveAttribute(
     'href',
     '/#contact',
