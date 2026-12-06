@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import PlayerDialog from '../components/PlayerDialog.astro';
+import StyleStrip from '../components/StyleStrip.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
+import { loadProjects } from '../lib/projects';
+import { loadContent } from '../lib/content';
+import { projectInputs } from '../data/projects';
+import { contentInput } from '../data/content';
+
+// Validates the data at build time. In strict mode it rejects any placeholder that remains.
+const strict = process.env['STRICT'] === '1';
+const projects = loadProjects(projectInputs, strict);
+const content = loadContent(contentInput, strict);
+---
+
+<Base
+  title={`${SITE.person}, ${SITE.role} | ${SITE.name}`}
+  description={`${SITE.person} is a cinematographer. Watch full films. ${SITE.baseLine}`}
+>
+  <Header />
+  <main id="main">
+    <Hero hero={content.hero} />
+    <WorkGrid projects={projects} />
+    <StyleStrip style={content.style} />
+    <About about={content.about} />
+    <Contact />
+  </main>
+  <Footer />
+  <PlayerDialog />
+</Base>

@@ -1,0 +1,135 @@
+---
+import { ENQUIRY } from '../lib/site';
+
+// Plain HTML form handled by Netlify Forms: Netlify finds it in the built HTML, stores each
+// submission and emails it to the owner. No script, no third-party request from the page.
+// The hidden "bot-field" is a honeypot: people never see it, spam bots fill it in.
+---
+
+<form
+  class="enquiry"
+  name={ENQUIRY.formName}
+  method="POST"
+  action={ENQUIRY.thanksPath}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  aria-labelledby="enquiry-title"
+>
+  <h3 id="enquiry-title" class="enquiry-title">
+    Send an enquiry
+  </h3>
+  <input type="hidden" name="form-name" value={ENQUIRY.formName} />
+  <p hidden>
+    <label>
+      Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="row two">
+    <p class="field">
+      <label for="enq-name">Name</label>
+      <input id="enq-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+    </p>
+    <p class="field">
+      <label for="enq-email">Email</label>
+      <input
+        id="enq-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="200"
+      />
+    </p>
+  </div>
+
+  <p class="field">
+    <label for="enq-shoot">
+      What is the shoot? <span class="opt">(optional)</span>
+    </label>
+    <input id="enq-shoot" name="shoot" type="text" maxlength="200" />
+  </p>
+
+  <div class="row two">
+    <p class="field">
+      <label for="enq-date">
+        Shoot date, if known <span class="opt">(optional)</span>
+      </label>
+      <input id="enq-date" name="date" type="date" />
+    </p>
+    <p class="field">
+      <label for="enq-city">
+        City <span class="opt">(optional)</span>
+      </label>
+      <input id="enq-city" name="city" type="text" autocomplete="address-level2" maxlength="100" />
+    </p>
+  </div>
+
+  <p class="field">
+    <label for="enq-message">Message</label>
+    <textarea id="enq-message" name="message" rows="5" required maxlength="4000"></textarea>
+  </p>
+
+  <p>
+    <button class="button" type="submit">
+      Send enquiry
+    </button>
+  </p>
+</form>
+
+<style>
+  .enquiry {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 40rem;
+  }
+  .enquiry-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .row {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    font: 400 1rem/1.4 var(--font-body);
+    color: var(--text);
+    background: var(--surface);
+    /* Muted, not the hairline colour: form boundaries need at least 3:1 contrast. */
+    border: 1px solid var(--muted);
+    border-radius: 2px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent);
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (min-width: 40rem) {
+    .row.two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

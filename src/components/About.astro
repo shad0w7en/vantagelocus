@@ -1,0 +1,34 @@
+---
+import type { Content } from '../lib/content';
+
+interface Props {
+  about: Content['about'];
+}
+const { about } = Astro.props;
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="body">
+    <h2 class="section-title" id="about-title">
+      {about.heading}
+    </h2>
+    {about.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+    <p class="supporting">{about.supportingLine}</p>
+  </div>
+</section>
+
+<style>
+  .body {
+    display: grid;
+    gap: 1rem;
+    max-width: 64ch;
+  }
+  .body .section-title {
+    margin-bottom: 0.5rem;
+  }
+  .supporting {
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import Media from './Media.astro';
+import { image } from '../data/media';
+import { SITE } from '../lib/site';
+import type { Content } from '../lib/content';
+
+interface Props {
+  hero: Content['hero'];
+}
+const { hero } = Astro.props;
+---
+
+<section class="hero" id="top" aria-label="Introduction">
+  <Media
+    class="hero-img"
+    src={image('hero', hero.file)}
+    alt={hero.alt}
+    widths={[900, 1400, 2000, 2600]}
+    sizes="100vw"
+    eager
+  />
+  <div class="scrim"></div>
+  <div class="hero-copy">
+    <h1>{SITE.person}</h1>
+    <p class="role">{SITE.role}</p>
+    <p class="base">{SITE.baseLine}</p>
+    <a class="button" href="#work">
+      View work
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100svh, 56rem);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero :global(.hero-img),
+  .hero :global(picture) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .hero :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 0%, transparent 62%),
+      linear-gradient(to right, color-mix(in srgb, var(--bg) 70%, transparent) 0%, transparent 60%);
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: calc(var(--header-h) + 3rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+  h1 {
+    font-size: var(--step-name);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .role {
+    font-family: var(--font-display);
+    font-size: var(--step-title);
+    font-weight: 300;
+  }
+  .base {
+    color: var(--muted);
+    max-width: 30ch;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-intro]) .hero :global(img) {
+      animation: focus-pull 900ms ease-out both;
+    }
+  }
+  @keyframes focus-pull {
+    from {
+      filter: blur(8px);
+      transform: scale(1.03);
+    }
+    to {
+      filter: blur(0);
+      transform: scale(1);
+    }
+  }
+</style>

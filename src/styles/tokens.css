@@ -1,0 +1,31 @@
+/* Design tokens from docs/DESIGN_PLAN.md. Contrast is verified by tests/unit/tokens.test.ts. */
+:root {
+  color-scheme: dark;
+  --bg: #14131f;
+  --surface: #1f1d2e;
+  --text: #ece6da;
+  --muted: #a8a4b8;
+  --accent: #e3a33b;
+  --rule: #3a3750;
+
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step-name: clamp(2.75rem, 1.5rem + 5.6vw, 6rem);
+  --step-title: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
+  --step-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 90rem;
+  --header-h: 4rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3efe8;
+  --surface: #ffffff;
+  --text: #1a1826;
+  --muted: #5a576e;
+  --accent: #8a5200;
+  --rule: #d6d0c4;
+}

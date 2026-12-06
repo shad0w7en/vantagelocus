@@ -1,0 +1,106 @@
+---
+import { SITE } from '../lib/site';
+import { mailtoHref } from '../lib/urls';
+import { qrSvg } from '../lib/qr';
+import EnquiryForm from './EnquiryForm.astro';
+
+const qr = qrSvg(SITE.instagram.url, {
+  dark: '#14131f',
+  light: '#f3efe8',
+  label: `QR code that opens ${SITE.name} on Instagram`,
+});
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <h2 class="section-title" id="contact-title">
+    Contact
+  </h2>
+  <p class="lead">For shoots and collaborations, send an enquiry or write directly.</p>
+  <div class="grid">
+    <EnquiryForm />
+    <div class="direct">
+      <p class="email">
+        <a href={mailtoHref(SITE.email)}>{SITE.email}</a>
+      </p>
+      <div class="actions">
+        <a
+          class="button secondary"
+          href={SITE.instagram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Instagram<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <figure class="qr">
+        <div class="tile" set:html={qr} />
+        <figcaption>Scan to open @{SITE.instagram.handle} on Instagram</figcaption>
+      </figure>
+      <p class="base">{SITE.baseLine}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lead {
+    color: var(--muted);
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+  .grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .direct {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .email {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .email a {
+    text-decoration: none;
+  }
+  .email a:hover {
+    text-decoration: underline;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .base {
+    color: var(--muted);
+  }
+  .qr {
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+  .tile {
+    width: min(12rem, 60vw);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tile :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 0.875rem;
+    max-width: 18rem;
+  }
+  @media (min-width: 56rem) {
+    .grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 5rem;
+    }
+  }
+</style>

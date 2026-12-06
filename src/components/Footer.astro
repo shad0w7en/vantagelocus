@@ -1,0 +1,83 @@
+---
+import logoSvg from '../assets/brand/logo-notagline.svg?raw';
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="inner">
+    <div class="brand">
+      <div class="logo" role="img" aria-label={SITE.name} set:html={logoSvg} />
+      <p class="tagline">{SITE.tagline}</p>
+    </div>
+    <ul class="links">
+      <li>
+        <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
+          Instagram<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a href={SITE.youtube.url} target="_blank" rel="noopener noreferrer">
+          YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+    </ul>
+    <p class="copy">
+      &copy; {year} {SITE.name}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--rule);
+  }
+  .inner {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 3rem var(--gutter);
+    display: grid;
+    gap: 2rem;
+  }
+  .logo {
+    width: min(18rem, 70vw);
+    color: var(--text);
+  }
+  .logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .tagline {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .copy {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  @media (min-width: 56rem) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .copy {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

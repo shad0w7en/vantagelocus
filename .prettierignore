@@ -1,0 +1,11 @@
+dist
+.astro
+coverage
+node_modules
+package-lock.json
+public/placeholders
+assets
+skills
+.lighthouseci
+playwright-report
+test-results

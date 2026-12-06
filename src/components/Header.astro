@@ -1,0 +1,124 @@
+---
+import markSvg from '../assets/brand/mark.svg?raw';
+import { SITE } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="site-header" id="site-header">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top" aria-label={`${SITE.name}, back to top`}>
+      <span class="mark" aria-hidden="true" set:html={markSvg} />
+    </a>
+    <ul class="links">
+      <li>
+        <a href="#work">Work</a>
+      </li>
+      <li>
+        <a href="#about">About</a>
+      </li>
+      <li>
+        <a href="#contact">Contact</a>
+      </li>
+    </ul>
+    <a
+      class="icon-link"
+      href={SITE.instagram.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Instagram, @${SITE.instagram.handle} (opens in a new tab)`}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <rect
+          x="3.5"
+          y="3.5"
+          width="17"
+          height="17"
+          rx="5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+        ></rect>
+        <circle
+          cx="12"
+          cy="12"
+          r="4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+        ></circle>
+        <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"></circle>
+      </svg>
+    </a>
+    <ThemeToggle />
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg) 80%, transparent),
+      transparent
+    );
+  }
+  .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.25rem, 2vw, 1.25rem);
+    height: var(--header-h);
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    margin-right: auto;
+    color: var(--text);
+  }
+  .mark {
+    display: block;
+    height: 2.25rem;
+  }
+  .mark :global(svg) {
+    height: 100%;
+    width: auto;
+  }
+  .links {
+    display: flex;
+    gap: clamp(0.25rem, 2vw, 1.25rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .icon-link {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text);
+  }
+  .icon-link:hover {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  import '../scripts/header';
+</script>
