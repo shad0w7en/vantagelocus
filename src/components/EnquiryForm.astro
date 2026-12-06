@@ -1,8 +1,8 @@
 ---
 import { ENQUIRY } from '../lib/site';
 
-// Plain HTML form handled by Netlify Forms: Netlify finds it in the built HTML, stores each
-// submission and emails it to the owner. No script, no third-party request from the page.
+// Plain HTML form, no script: it posts to the Vercel Function in api/enquiry.ts, which emails
+// the enquiry to the owner and redirects to /thanks/. Works with JavaScript turned off.
 // The hidden "bot-field" is a honeypot: people never see it, spam bots fill it in.
 ---
 
@@ -10,9 +10,7 @@ import { ENQUIRY } from '../lib/site';
   class="enquiry"
   name={ENQUIRY.formName}
   method="POST"
-  action={ENQUIRY.thanksPath}
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action={ENQUIRY.action}
   aria-labelledby="enquiry-title"
 >
   <h3 id="enquiry-title" class="enquiry-title">

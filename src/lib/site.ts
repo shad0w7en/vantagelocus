@@ -19,8 +19,10 @@ export const SITE = {
 
 export type Site = typeof SITE;
 
-/** Enquiry form, handled by Netlify Forms. Submissions are emailed to the owner by Netlify. */
+/** Enquiry form. Posts to the Vercel Function in api/enquiry.ts, which emails the owner. */
 export const ENQUIRY = {
   formName: 'enquiry',
+  action: '/api/enquiry',
   thanksPath: '/thanks/',
+  errorPath: '/enquiry-error/',
 } as const;

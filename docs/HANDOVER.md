@@ -39,7 +39,11 @@ All in `src/lib/site.ts` (email, Instagram, YouTube). The phone number is delibe
 
 ## Deploy
 
-Cloudflare Pages or Netlify (both free for this): connect the repository, build command `npm run build`, output folder `dist`. The security headers in `public/_headers` are applied automatically on both. Then point `vantagelocus.in` at the host using the DNS records the host shows; the registrar login is yours.
+Vercel, connected to the GitHub repository `shad0w7en/vantagelocus`. Every push to `main` deploys; `vercel.json` sets the build (`npm run build`, output `dist`) and the security headers.
+
+Enquiry form: set `RESEND_API_KEY` in Vercel (Project > Settings > Environment Variables), then redeploy. Optional: `ENQUIRY_TO` (defaults to the owner's email) and `ENQUIRY_FROM`. Until `vantagelocus.in` is verified in Resend, the sender is Resend's shared address, which only delivers to the email the Resend account was created with.
+
+Domain: `vantagelocus.in` is registered at Hostinger. Add the domain in Vercel (Project > Settings > Domains) and copy the DNS records Vercel shows into Hostinger's DNS zone.
 
 ## Good to know
 

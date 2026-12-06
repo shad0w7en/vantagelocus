@@ -145,7 +145,7 @@ Desktop                                          Mobile
 └───────────────────────────────────────────┘   └───────────────────┘
 ```
 
-- The enquiry form is plain HTML handled by Netlify Forms: no script, no third-party request from the page. Name, email and message are required; what the shoot is, date and city are optional. No budget or price field. A honeypot field and Netlify's spam filter catch bots. After sending, the visitor lands on `/thanks/` (not indexed).
+- The enquiry form is plain HTML that posts to the site's own function (`/api/enquiry`), which emails the owner through Resend: no script and no third-party request from the page. Name, email and message are required; what the shoot is, date and city are optional. No budget or price field. A honeypot field catches bots. After sending, the visitor lands on `/thanks/`; if sending fails, on `/enquiry-error/` with the email address (both not indexed).
 - Email is a `mailto:` link. No phone number, `tel:` or WhatsApp link anywhere; the post-build audit fails if one appears.
 - The QR is generated at build time as an SVG from `https://www.instagram.com/vantage_locus/`. It is drawn as dark modules on a light tile in both themes (QR readers need that polarity), with a four-module quiet zone. A caption says what it opens.
 - The Instagram profile is reachable from the header, the contact section and the footer.

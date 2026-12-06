@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { mailtoHref } from '../lib/urls';
+---
+
+<Base
+  title={`Enquiry not sent | ${SITE.name}`}
+  description="Your enquiry could not be sent."
+  noindex
+>
+  <main id="main" class="notice">
+    <h1>Sorry, your enquiry was not sent</h1>
+    <p>Something went wrong on our side, or a required field was missing.</p>
+    <p>
+      Please try again, or write to
+      <a href={mailtoHref(SITE.email)}>{SITE.email}</a>.
+    </p>
+    <a class="button" href="/#contact">
+      Back to the enquiry form
+    </a>
+  </main>
+</Base>
+
+<style>
+  .notice {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    min-height: 100vh;
+    align-content: center;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 2rem var(--gutter);
+  }
+  h1 {
+    font-size: var(--step-title);
+  }
+  .button {
+    margin-top: 1rem;
+  }
+</style>

@@ -47,7 +47,7 @@ Header: logo, links to Work, About and Contact, and an Instagram icon link that 
 2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, with the overlap-and-lift hover. Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
 3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. This is where the overlapping-cards effect can also be used. Placeholder copy until the owner supplies it.
 4. **About:** brief, from facts the owner supplies. One line mentions photography and editing as supporting skills. Do not make them separate sections.
-5. **Contact (dedicated section):** an enquiry form (Netlify Forms, emailed to the owner), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.
+5. **Contact (dedicated section):** an enquiry form (Vercel Function `api/enquiry.ts`, emailed to the owner through Resend), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.
 6. **Footer:** logo, tagline, Instagram and YouTube links.
 
 ## Decisions to confirm with the owner (defaults shown; do not block on them)

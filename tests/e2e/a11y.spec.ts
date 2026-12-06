@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/thanks/']) {
+for (const path of ['/', '/thanks/', '/enquiry-error/']) {
   for (const theme of ['dark', 'light'] as const) {
     test(`no serious or critical accessibility violations on ${path} in the ${theme} theme`, async ({
       page,

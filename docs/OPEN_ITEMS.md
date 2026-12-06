@@ -25,7 +25,7 @@ Updated 7 Dec 2026. Nothing here blocks the design plan. Everything missing is b
 | 4 to 5 portrait stills that show the visual style                                                                                              | Style strip          | Marked placeholders                                          |
 | Two or three sentences, in the owner's words, about how he shoots                                                                              | Style strip          | Marked placeholder text                                      |
 | About facts: background, what he shoots, gear he is comfortable naming                                                                         | About                | Marked placeholder text                                      |
-| Hosting account (Cloudflare Pages or Netlify) and the registrar where vantagelocus.in is held                                                  | Deploy               | None                                                         |
+| Hosting account (Vercel) and a Resend account (enquiry emails), and the registrar where vantagelocus.in is held                                | Deploy               | None                                                         |
 | A Git hosting account (GitHub) for the repository and CI                                                                                       | Build and CI         | None                                                         |
 
 ## Known notes
@@ -33,7 +33,7 @@ Updated 7 Dec 2026. Nothing here blocks the design plan. Everything missing is b
 - The old logo spells the tagline "LENSE". The new SVG says "LENS".
 - The Instagram profile page could not be opened without a login, so the "Reviews" highlight was not read. No testimonials are used.
 - The reference site is reilinjoey.com. Its look is taken only as inspiration; see `docs/DESIGN_PLAN.md` for what is deliberately different.
-- Email is public on the page, as the owner confirmed. Expect some spam. The enquiry form has a honeypot and Netlify's spam filter.
+- Email is public on the page, as the owner confirmed. Expect some spam. The enquiry form has a honeypot field and server-side checks.
 
 ## Status after build
 

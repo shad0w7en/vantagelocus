@@ -7,7 +7,7 @@
 - **Strict build:** `npm run build:strict` fails while any project has `placeholder: true`, and the post-build guard also fails on placeholder text. Verified: it exits with code 1 today, as intended.
 - **Post-build guard:** `scripts/check-dist.ts` reuses the same TypeScript rules as the unit tests (no duplicated word lists). It checks forbidden terms, `lang="en-IN"` and image alt text on every built page.
 - **Playwright preview server:** Astro 7's `preview` can detach into the background in some environments, which makes Playwright think it exited. The config uses `--ignore-lock` to keep it in the foreground.
-- **Security headers:** `public/_headers` (read by Cloudflare Pages and Netlify) sets a strict Content-Security-Policy with no `unsafe-inline`. Stylesheets are never inlined (`build.inlineStylesheets: 'never'`). The theme-without-flash script in Phase 4 must be an external file or use a hash, not an inline script.
+- **Security headers:** `vercel.json` (originally `public/_headers`) sets a strict Content-Security-Policy with no `unsafe-inline`. Stylesheets are never inlined (`build.inlineStylesheets: 'never'`). The theme-without-flash script in Phase 4 must be an external file or use a hash, not an inline script.
 - **Lighthouse:** reports are written to `.lighthouseci/` and not uploaded anywhere.
 - **Dependency audit:** `npm audit` reports 4 moderate issues, all in `@lhci/cli` (a development tool that is not shipped). Production dependencies report none.
 - **Astro telemetry:** disabled in this workspace with `astro telemetry disable`. Run the same command on your machine if you do not want usage data sent.
@@ -27,10 +27,17 @@
 
 - **Phone and WhatsApp removed** from the site, structured data, code, tests and docs. `auditHtml` now fails the build on any `tel:`/WhatsApp link or an Indian mobile number in page text (it matches the pattern, so the number itself is not stored in the repository).
 - **Business card images** (they show the number) moved to `private/`, which git ignores. They stay on the owner's PC.
-- **Enquiry form** (`src/components/EnquiryForm.astro`): plain HTML handled by **Netlify Forms**, chosen over Cloudflare because it needs no server code, no extra service and no script on the page. Required: name, email, message. Optional: what the shoot is, date, city. No budget or price field. Honeypot `bot-field` plus Netlify's spam filter. Success page `/thanks/` (noindex).
+- **Enquiry form** (`src/components/EnquiryForm.astro`): plain HTML, no script. First built for Netlify Forms; moved to a Vercel Function the same day (see below). Required: name, email, message. Optional: what the shoot is, date, city. No budget or price field. Honeypot `bot-field`. Success page `/thanks/` (noindex).
 - **CSP** `form-action` changed from `'none'` to `'self'` so the form can post to the site itself.
-- **Host:** Netlify (`netlify.toml`: build `npm run build`, publish `dist`, Node 22 to match CI). Domain stays registered at Hostinger; DNS points to Netlify.
 - **Git history** rebuilt into one clean first commit before the first push, so the number never reached GitHub.
+
+## 7 Dec 2026, host moved from Netlify to Vercel (owner's choice)
+
+- **Why:** Netlify's free plan injects a "Powered by Netlify" badge that cannot be hidden; the site's CSP blocked it, leaving an invisible box and console errors. The owner chose Vercel.
+- **Plan:** Vercel Hobby for now. The owner was told that Hobby is limited to non-commercial use under Vercel's terms (a business portfolio may need Pro, and Vercel can pause Hobby projects) and that Hobby content may be used for AI training, and chose to start on Hobby while the site has little traffic. Moving to Pro needs no code change.
+- **Enquiry form:** `api/enquiry.ts`, a self-contained Vercel Function (no imports from `src/`, so bundling cannot depend on module resolution). It checks the honeypot, validates and cleans the fields, and emails the owner through Resend's HTTP API with `reply_to` set to the visitor. 303 redirect to `/thanks/`, or `/enquiry-error/` on failure. Env: `RESEND_API_KEY` (secret, set in Vercel), optional `ENQUIRY_TO`, `ENQUIRY_FROM`. Default sender `onboarding@resend.dev` only delivers to the Resend account's own email, so the Resend account must use the owner's address until `vantagelocus.in` is verified in Resend.
+- **Headers:** moved from `public/_headers` to `vercel.json` (same values; Vercel ignores `_headers`). `netlify.toml` removed. Unit tests read `vercel.json`.
+- **Coverage:** `api/**` is measured with the same 90% gate as `src/lib/**`.
 
 ## Build decisions
 

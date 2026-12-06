@@ -14,7 +14,7 @@ describe('public files', () => {
     expect(read('sitemap.xml')).toContain(`<loc>${SITE.url}/</loc>`);
   });
   it('ships the favicon, social image and init script', () => {
-    for (const f of ['favicon.svg', 'og-image.png', 'init.js', '_headers']) {
+    for (const f of ['favicon.svg', 'og-image.png', 'init.js']) {
       expect(existsSync(new URL(`../../public/${f}`, import.meta.url)), f).toBe(true);
     }
   });

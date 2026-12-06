@@ -6,7 +6,7 @@ export default defineConfig({
     environment: 'node',
     coverage: {
       provider: 'v8',
-      include: ['src/lib/**/*.ts', 'src/data/**/*.ts'],
+      include: ['src/lib/**/*.ts', 'src/data/**/*.ts', 'api/**/*.ts'],
       reporter: ['text', 'html', 'lcov'],
       thresholds: {
         // Gate for the whole measured surface.
@@ -16,6 +16,7 @@ export default defineConfig({
         statements: 80,
         // Stricter gate for pure logic modules.
         'src/lib/**/*.ts': { lines: 90, functions: 90, branches: 90, statements: 90 },
+        'api/**/*.ts': { lines: 90, functions: 90, branches: 90, statements: 90 },
       },
     },
   },
