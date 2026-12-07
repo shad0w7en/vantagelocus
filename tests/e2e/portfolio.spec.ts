@@ -8,7 +8,7 @@ const cards = (page: Page) =>
 test.describe('work grid', () => {
   test('shows every project as a button, with no purchase or sign-in UI', async ({ page }) => {
     await page.goto('/');
-    await expect(cards(page)).toHaveCount(7);
+    await expect(cards(page)).toHaveCount(8);
     await expect(cards(page).first()).toHaveAccessibleName(/Play Black Musk/);
     await expect(cards(page).first()).toBeVisible();
     for (const word of ['cart', 'checkout', 'buy', 'sign up', 'log in', 'newsletter', 'cookie']) {
@@ -79,14 +79,15 @@ test.describe('work grid', () => {
     const dots = page.locator('[data-dots] button');
     await expect(dots).toHaveCount(2);
     await expect(dots.first()).toHaveAttribute('aria-current', 'true');
-    await expect(dots.first()).toHaveAccessibleName('Show films 1 to 6 of 7');
+    await expect(dots.first()).toHaveAccessibleName('Show films 1 to 6 of 8');
     await expect(prev).toBeEnabled();
     await next.click();
     await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
-    // Page 2 is full: film 7, then films 1 to 5 again.
+    // Page 2 is full: films 7 and 8, then films 1 to 4 again.
     await expect(async () => {
       const all = await frames(page);
       expect(all[6] && visibleIn(all[6], 1440)).toBe(true);
+      expect(all[7] && visibleIn(all[7], 1440)).toBe(true);
       expect(all.filter((f) => visibleIn(f, 1440))).toHaveLength(6);
     }).toPass();
     // Next from the last page wraps to the first, landing on the real page 1.
@@ -146,7 +147,7 @@ test.describe('work grid', () => {
     expect(visibleIn(a, width)).toBe(true);
     expect(b.left).toBeLessThan(width);
     expect(b.right).toBeGreaterThan(width);
-    await expect(page.locator('[data-dots] button')).toHaveCount(7);
+    await expect(page.locator('[data-dots] button')).toHaveCount(8);
     await page.getByRole('button', { name: 'Next films' }).click();
     await expect(async () => {
       const second = (await frames(page))[1];

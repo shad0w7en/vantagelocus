@@ -68,9 +68,9 @@ describe('ordering and strict mode', () => {
 });
 
 describe('shipped films', () => {
-  it('are the seven real films, valid in a strict build', () => {
+  it('are the eight real films, valid in a strict build', () => {
     const projects = loadProjects(projectInputs, true);
-    expect(projects).toHaveLength(7);
+    expect(projects).toHaveLength(8);
     expect(projects.some((p) => p.placeholder)).toBe(false);
     expect(projects.map((p) => p.youtubeId)).toEqual([
       'Ruhjqt7rJe0',
@@ -80,9 +80,10 @@ describe('shipped films', () => {
       'THlTYOZJAwI',
       'bnAslbry5uM',
       'PedrKZADD1k',
+      'aPKvKLcrGrg',
     ]);
   });
-  it('put the spec ads first, then travel (owner’s order)', () => {
+  it('put the spec ads first, then travel, then Boxing (owner’s order)', () => {
     const categories = loadProjects(projectInputs, true).map((p) => p.category);
     expect(categories).toEqual([
       'Spec ad',
@@ -92,6 +93,7 @@ describe('shipped films', () => {
       'Travel',
       'Travel',
       'Travel',
+      'Sport',
     ]);
   });
   it('label the brand films as spec work, never as clients', () => {

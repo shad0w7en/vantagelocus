@@ -9,7 +9,8 @@ import type { ProjectInput } from '../lib/projects';
  * Titles, categories and descriptions below are drafts written from what each video shows
  * (7 Dec 2026), for the owner to review. The brand films are personal spec work, not client work
  * (owner's answer, 7 Dec 2026), so their category says "Spec ad". Thumbnails are each video's
- * YouTube thumbnail. Order: spec ads first, then travel (owner's choice, 7 Dec 2026).
+ * YouTube thumbnail. Order: spec ads first, then travel (owner's choice, 7 Dec 2026); Boxing,
+ * added later the same day, comes last.
  */
 export const projectInputs: ProjectInput[] = [
   {
@@ -98,5 +99,17 @@ export const projectInputs: ProjectInput[] = [
     },
     youtubeId: 'PedrKZADD1k',
     order: 7,
+  },
+  {
+    slug: 'boxing',
+    title: 'Boxing',
+    category: 'Sport',
+    description: 'Young boxers training in the ring at a boxing gym.',
+    thumbnail: {
+      file: 'boxing.jpg',
+      alt: 'A young boxer in a blue headguard and vest sticking out his tongue in a boxing ring',
+    },
+    youtubeId: 'aPKvKLcrGrg',
+    order: 8,
   },
 ];
