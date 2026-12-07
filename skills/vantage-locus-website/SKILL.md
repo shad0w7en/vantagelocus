@@ -1,6 +1,6 @@
 ---
 name: vantage-locus-website
-description: Use for any work on the Vantage Locus website (vantagelocus.in), a dark cinematic portfolio for Uttam Yadav, a Delhi cinematographer and videographer. Holds the brand facts, page structure, interaction rules, content rules and design direction.
+description: Use for any work on the Vantage Locus website (vantagelocus.in), a dark cinematic portfolio for Uttam Yadav, a Delhi filmmaker. Holds the brand facts, page structure, interaction rules, content rules and design direction.
 ---
 
 # Vantage Locus website: brand and content brief
@@ -10,12 +10,12 @@ This file says WHAT the site is. `docs/PROJECT_PROMPT.md` says HOW to build it a
 Last updated 7 Dec 2026, after the owner's second brief (primary design reference and interaction requirements). Where this file and an earlier instruction disagree, this file wins.
 
 ## What the site is
-A professional **cinematographer's portfolio**, not a business or e-commerce site. Visitors should be able to explore the work, watch complete videos, understand the visual style, and contact Uttam easily, with no unnecessary navigation.
+A professional **filmmaker's portfolio**, not a business or e-commerce site. Visitors should be able to explore the work, watch complete videos, understand the visual style, and contact Uttam easily, with no unnecessary navigation.
 
 ## Brand facts (confirmed by the owner)
-- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Cinematographer. The portfolio leads with his cinematography and videography.
+- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Filmmaker (shown as "Filmmaker" on the site; owner's change, 7 Dec 2026). The portfolio leads with his films.
 - Tagline: **Your Story, Our Lens.** (The old logo spells it "LENSE". The site uses "Lens".)
-- Base: Delhi, India. Line to use: "Based in Delhi, shooting across India."
+- Base: Delhi, India. Line to use: "Available pan-India." (owner's change, 7 Dec 2026; Delhi stays in the structured data)
 - Domain: vantagelocus.in.
 - Phone: not published (owner's decision, 7 Dec 2026). Enquiries come through the enquiry form, email and Instagram.
 - Email: uttamyadav2403@gmail.com (public, confirmed).
@@ -43,8 +43,8 @@ No shopping cart, checkout, buy buttons or any e-commerce. No sign-up, login, ac
 
 ## Structure (single page, anchored sections; keep navigation minimal)
 Header: logo, links to Work, About and Contact, and an Instagram icon link that is always visible.
-1. **Hero:** "Uttam Yadav", "Cinematographer", the line "Based in Delhi, shooting across India.", and a "View work" link. The background is a muted, looping YouTube video (owner's choice, 7 Dec 2026) over a poster still, which shows alone with reduced motion, Save-Data or no JavaScript.
-2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, using almost the full screen width, with no overlap. Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
+1. **Hero:** "Uttam Yadav", "Filmmaker", the line "Available pan-India.", and a "View work" link. The background is a muted, looping YouTube video (owner's choice, 7 Dec 2026) over a poster still, which shows alone with reduced motion, Save-Data or no JavaScript.
+2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, using almost the full screen width, with no overlap, shown 6 at a time (2 rows of 3) in a slider the visitor moves; one film at a time on phones (owner's choice, 7 Dec 2026). Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
 3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. The stills sit on one aligned row. Placeholder copy until the owner supplies it.
 4. **About:** brief, from facts the owner supplies. One line mentions photography and editing as supporting skills. Do not make them separate sections.
 5. **Contact (dedicated section):** an enquiry form (Vercel Function `api/enquiry.ts`, emailed to the owner through Resend), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.

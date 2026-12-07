@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { THEMES } from '../../src/lib/theme';
+import { revealWork } from './helpers';
 
 for (const path of ['/', '/thanks/', '/enquiry-error/']) {
   for (const theme of THEMES) {
@@ -8,6 +9,7 @@ for (const path of ['/', '/thanks/', '/enquiry-error/']) {
       page,
     }) => {
       await page.goto(path);
+      await revealWork(page);
       await page.evaluate((t) => {
         document.documentElement.dataset['theme'] = t;
       }, theme);

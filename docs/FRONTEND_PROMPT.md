@@ -47,7 +47,7 @@ Outside skills follow, ranked by the GitHub stars of their source repo (counted 
 
 - Copy: plain words, a noun in every heading, buttons as a verb and an object ("Play film", "Send enquiry"), no slop words, nothing invented. `references/copy.md` and `references/copy-voice.md`.
 - Layout: equal left and right content edges, one idea per section, two boxes deep at most, no caption under an image.
-- Motion: the hero enters once on load; hover answers the pointer (lift, press, underline); nothing tilts; no scroll-linked fades on cards; everything rests under reduced motion. `references/motion.md`.
+- Motion: the hero enters once on load; hover answers the pointer (press, underline); nothing tilts; the only scroll-linked motion is the owner-approved one-time reveal of the Work films; everything rests under reduced motion. `references/motion.md`.
 - The checklist in its section 5 as a final self-review: first screen, edges, keyboard, contrast, tap targets of 44 px, 320 px with no sideways scroll.
 
 **taste-skill** (ignore these parts)

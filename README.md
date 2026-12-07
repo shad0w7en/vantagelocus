@@ -1,6 +1,6 @@
 # Vantage Locus website
 
-Source for vantagelocus.in, the cinematographer portfolio of Uttam Yadav.
+Source for vantagelocus.in, the filmmaker portfolio of Uttam Yadav.
 Read `docs/PROJECT_PROMPT.md` and `docs/DESIGN_PLAN.md` first.
 
 ## Status

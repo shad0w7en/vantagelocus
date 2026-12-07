@@ -13,7 +13,8 @@ describe('confirmed brand facts', () => {
   });
   it('uses the agreed wording', () => {
     expect(SITE.tagline).toBe('Your Story, Our Lens.');
-    expect(SITE.baseLine).toBe('Based in Delhi, shooting across India.');
+    expect(SITE.role).toBe('Filmmaker');
+    expect(SITE.baseLine).toBe('Available pan-India.');
     expect(SITE.instagram.url).toBe(`https://www.instagram.com/${SITE.instagram.handle}/`);
     expect(SITE.locale).toBe('en-IN');
   });

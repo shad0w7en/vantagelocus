@@ -1,55 +1,215 @@
 ---
 import ProjectCard from './ProjectCard.astro';
+import Icon from './Icon.astro';
+import { FILMS_PER_PAGE, chunk } from '../lib/slider';
 import type { Project } from '../lib/projects';
 
 interface Props {
   projects: Project[];
 }
 const { projects } = Astro.props;
+const pages = chunk(projects, FILMS_PER_PAGE);
 ---
 
-<section class="work" id="work" aria-labelledby="work-title">
+<section class="work" id="work" aria-labelledby="work-title" data-work>
   <h2 class="section-title" id="work-title">
     Work
   </h2>
-  <ul class="grid">
-    {projects.map((project) => (
-      <ProjectCard project={project} />
-    ))}
-  </ul>
+  <div class="slider" role="region" aria-roledescription="carousel" aria-label="Films" data-slider>
+    {/* A native horizontal scroller: swipe, trackpad and keyboard work without script. */}
+    <div class="viewport" data-viewport>
+      {pages.map((page, i) => (
+        <div
+          class="page"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${String(i + 1)} of ${String(pages.length)}`}
+          data-page
+        >
+          <ul class="page-grid">
+            {page.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="controls" data-controls hidden>
+      <button type="button" class="arrow" data-prev aria-label="Previous films">
+        <Icon name="chevron-left" size={22} />
+      </button>
+      <div class="dots" data-dots></div>
+      <p class="counter" data-counter aria-hidden="true"></p>
+      <button type="button" class="arrow" data-next aria-label="Next films">
+        <Icon name="chevron-right" size={22} />
+      </button>
+    </div>
+  </div>
 </section>
 
 <style>
-  /* The grid uses almost the whole width: a thin edge, no maximum width. */
+  /* The work uses almost the whole width: a thin edge, no maximum width. */
   .work {
     padding: var(--space-l) var(--edge);
   }
   .section-title {
     text-align: center;
   }
-  /* Equal 16:9 frames on aligned rows: 1 column on phones, 2 on tablets, 3 on laptops, 4 on very wide screens. */
-  .grid {
+  .viewport {
+    position: relative;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    --gap: clamp(0.75rem, 1vw, 1rem);
+  }
+  /* With the script running the arrows and dots take over, so the scrollbar is hidden. */
+  .slider[data-ready] .viewport {
+    scrollbar-width: none;
+  }
+  .slider[data-ready] .viewport::-webkit-scrollbar {
+    display: none;
+  }
+  /* Tablets and up: each page is the full width, 3 films across and at most 2 rows. */
+  .page {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .page-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr;
-    column-gap: clamp(0.75rem, 1vw, 1rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    column-gap: var(--gap);
     row-gap: clamp(1.75rem, 3vw, 2.5rem);
   }
-  @media (min-width: 40rem) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Phones: one film at a time with a peek of the next; every film is a snap point. */
+  @media (max-width: 39.99rem) {
+    .page {
+      flex: none;
+      scroll-snap-align: none;
+    }
+    .page-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(100vw - 2 * var(--edge) - 2.5rem);
+    }
+    .page-grid > :global(li) {
+      scroll-snap-align: start;
     }
   }
-  @media (min-width: 68.75rem) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
   }
-  @media (min-width: 137.5rem) {
-    .grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  .controls[hidden] {
+    display: none;
+  }
+  .arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      border-color 200ms ease-out,
+      opacity 200ms ease-out;
+  }
+  .arrow:hover:not(:disabled) {
+    border-color: var(--text);
+  }
+  .arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .dots {
+    display: flex;
+  }
+  .dots :global(button) {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .dots :global(button)::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.5;
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
+  }
+  .dots :global(button[aria-current='true'])::before {
+    background: var(--text);
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  .counter {
+    min-width: 4.5rem;
+    color: var(--muted);
+    font-size: var(--step-label);
+    letter-spacing: var(--tracking-label);
+    text-align: center;
+  }
+  .counter:empty {
+    display: none;
+  }
+
+  /* Reveal: films rise and fade in, one after another, the first time Work scrolls into view.
+     Armed by the script only when Work starts below the fold, so nothing is hidden without it. */
+  /* The stagger delays are scoped to the reveal: on their own they would also delay theme colour changes. */
+  .work[data-reveal] .page-grid > :global(li) {
+    transition:
+      opacity 700ms ease-out,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .work[data-reveal='armed'] .page-grid > :global(li) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  .work[data-reveal] .page-grid > :global(li:nth-child(2)) {
+    transition-delay: 80ms;
+  }
+  .work[data-reveal] .page-grid > :global(li:nth-child(3)) {
+    transition-delay: 160ms;
+  }
+  .work[data-reveal] .page-grid > :global(li:nth-child(4)) {
+    transition-delay: 240ms;
+  }
+  .work[data-reveal] .page-grid > :global(li:nth-child(5)) {
+    transition-delay: 320ms;
+  }
+  .work[data-reveal] .page-grid > :global(li:nth-child(6)) {
+    transition-delay: 400ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work[data-reveal] .page-grid > :global(li),
+    .arrow,
+    .dots :global(button)::before {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  import '../scripts/work-slider';
+</script>

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { revealWork } from './helpers';
 
 const cards = (page: Page) => page.locator('.card');
 
@@ -12,39 +13,45 @@ test.describe('work grid', () => {
     }
   });
 
-  const layouts = [
-    { width: 360, height: 780, columns: 1 },
-    { width: 768, height: 1024, columns: 2 },
-    { width: 1440, height: 900, columns: 3 },
-    { width: 2560, height: 1440, columns: 4 },
-  ];
-  for (const { width, height, columns } of layouts) {
-    test(`at ${String(width)} px: ${String(columns)} column(s) of equal, aligned frames that never overlap`, async ({
+  type Box = {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+    width: number;
+    height: number;
+  };
+  const frames = (page: Page) =>
+    page
+      .locator('.card .frame')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as Box));
+  const visibleIn = (b: Box, width: number) => b.left >= -1 && b.right <= width + 1;
+
+  for (const { width, height } of [
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+    { width: 2560, height: 1440 },
+  ]) {
+    test(`at ${String(width)} px: 6 equal films per page, 3 across and 2 rows, no overlap`, async ({
       page,
     }, info) => {
       test.skip(info.project.name !== 'desktop', 'viewport is set explicitly; run once');
       await page.setViewportSize({ width, height });
       await page.goto('/');
-      const boxes = await page
-        .locator('.card .frame')
-        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
-      const first = boxes[0];
+      const all = await frames(page);
+      const shown = all.filter((b) => visibleIn(b, width));
+      expect(shown).toHaveLength(6);
+      const first = shown[0];
       if (!first) throw new Error('no frames');
-      // Equal size, 16:9.
-      for (const b of boxes) {
+      for (const b of shown) {
         expect(b.width).toBeCloseTo(first.width, 0);
         expect(b.height).toBeCloseTo(first.height, 0);
       }
       expect(first.width / first.height).toBeCloseTo(16 / 9, 1);
-      // Column count and aligned rows.
-      expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(columns);
-      for (let i = 0; i < boxes.length; i += columns) {
-        const row = boxes.slice(i, i + columns);
-        for (const b of row) expect(b.top).toBeCloseTo(row[0]?.top ?? 0, 0);
-      }
-      // No two frames overlap.
-      for (const [i, a] of boxes.entries()) {
-        for (const b of boxes.slice(i + 1)) {
+      expect(new Set(shown.map((b) => Math.round(b.left))).size).toBe(3);
+      expect(new Set(shown.map((b) => Math.round(b.top))).size).toBe(2);
+      for (const [i, a] of shown.entries()) {
+        for (const b of shown.slice(i + 1)) {
           const apart =
             a.right <= b.left + 0.5 ||
             b.right <= a.left + 0.5 ||
@@ -53,18 +60,77 @@ test.describe('work grid', () => {
           expect(apart).toBe(true);
         }
       }
-      // Almost the full width: the outer frames sit within 24 px of the window edges.
-      const right = Math.max(...boxes.map((b) => b.right));
+      // Almost the full width: the outer frames sit within 25 px of the window edges.
       expect(first.left).toBeLessThanOrEqual(25);
-      expect(width - right).toBeLessThanOrEqual(25);
+      expect(width - Math.max(...shown.map((b) => b.right))).toBeLessThanOrEqual(25);
     });
   }
+
+  test('desktop: the arrows and dots move to the next six films', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'desktop layout');
+    await page.goto('/');
+    const prev = page.getByRole('button', { name: 'Previous films' });
+    const next = page.getByRole('button', { name: 'Next films' });
+    const dots = page.locator('[data-dots] button');
+    await expect(dots).toHaveCount(2);
+    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+    await expect(dots.first()).toHaveAccessibleName('Show films 1 to 6 of 7');
+    await expect(prev).toBeDisabled();
+    await next.click();
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+    await expect(next).toBeDisabled();
+    await expect(async () => {
+      const seventh = (await frames(page))[6];
+      expect(seventh && visibleIn(seventh, 1440)).toBe(true);
+    }).toPass();
+    await dots.first().click();
+    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+    await expect(prev).toBeDisabled();
+  });
+
+  test('phone: one film at a time with the next one peeking, and Next moves one film', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'mobile', 'phone layout');
+    await page.goto('/');
+    const width = page.viewportSize()?.width ?? 0;
+    const [a, b] = await frames(page);
+    if (!a || !b) throw new Error('no frames');
+    expect(visibleIn(a, width)).toBe(true);
+    expect(b.left).toBeLessThan(width);
+    expect(b.right).toBeGreaterThan(width);
+    await expect(page.locator('[data-dots] button')).toHaveCount(7);
+    await page.getByRole('button', { name: 'Next films' }).click();
+    await expect(async () => {
+      const second = (await frames(page))[1];
+      expect(second && visibleIn(second, width)).toBe(true);
+    }).toPass();
+    await expect(page.locator('[data-dots] button').nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('films rise into view once when Work is reached', async ({ page }) => {
+    await page.goto('/');
+    const work = page.locator('#work');
+    await expect(work).toHaveAttribute('data-reveal', 'armed');
+    await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '0');
+    await work.scrollIntoViewIfNeeded();
+    await expect(work).toHaveAttribute('data-reveal', 'shown');
+    await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('with reduced motion nothing is hidden or animated', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('#work')).not.toHaveAttribute('data-reveal', /.*/);
+    await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '1');
+  });
 
   test('hover and focus change the picture, not the size or position of the card', async ({
     page,
   }, info) => {
     test.skip(info.project.name !== 'desktop', 'hover is a desktop behaviour');
     await page.goto('/');
+    await revealWork(page);
     const card = cards(page).nth(1);
     await card.scrollIntoViewIfNeeded();
     const before = await card.boundingBox();
@@ -315,6 +381,8 @@ test.describe('without JavaScript', () => {
     expect(await page.locator('noscript').count()).toBeGreaterThan(0);
     await expect(page.locator('#contact .qr svg')).toBeVisible();
     await expect(page.locator('#theme')).toBeHidden();
+    await expect(page.locator('[data-controls]')).toBeHidden();
+    await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '1');
   });
 });
 

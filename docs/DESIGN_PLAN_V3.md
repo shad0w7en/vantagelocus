@@ -163,3 +163,15 @@ Approved 7 Dec 2026 ("approved, go ahead"). Night is the default theme. The hero
 
 - Footer: the full lockup's role line would be about 4 px tall at footer size, so the footer uses the wordmark with "Photographer & Cinematographer" set as real text below it. The lockup stays in `assets/brand/logo-lockup.svg` for print and the share image.
 - Footer logo (owner's request, 7 Dec 2026): the original camera-sketch logo with the script "Vantage Locus", redrawn in one colour that follows the theme (not its green and brown). The tagline "Your Story, Our Lens." sits under it as text, because inside the drawing it would be about 3 px tall at footer size. The header keeps the slim wordmark. The full camera logo with its tagline is in `assets/brand/logo-camera.svg`.
+
+## Change, 7 Dec 2026: Work slider, "Filmmaker", "Available pan-India."
+
+Owner's request and answers, 7 Dec 2026:
+
+- **Wording:** "Cinematographer" becomes "Filmmaker" on the site, in structured data and in the logo lockup ("Photographer & Filmmaker"). The hero line is "Available pan-India." Delhi stays in the structured data and the search description.
+- **Work slider:** 6 films per page, 3 across and at most 2 rows, so new films go onto further pages. It moves only when the visitor uses the arrows, the dots or a swipe; there is no autoplay. Pages slide sideways with native scroll snapping, which also works without JavaScript.
+- **Phones:** one film at a time with a peek of the next, swipe or arrows, one dot per film.
+- **Reveal:** the first time Work scrolls into view, the films rise 24 px and fade in, 80 ms apart. It only arms when Work starts below the fold, so nothing is ever hidden from a visitor who is already looking at it.
+- **Reduced motion:** no reveal and no smooth slide; pages jump.
+- **More than 8 steps:** the dots become a "3 / 12" counter.
+- The 4-column layout for very wide screens is dropped: 6 per page in every desktop width.
