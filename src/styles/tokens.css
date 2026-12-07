@@ -75,5 +75,5 @@
   --header-h: 4rem;
   /* The hero sits on video in every theme, so its words and scrim do not follow the theme. */
   --on-video: #ffffff;
-  --video-scrim: rgb(7 19 25 / 0.55);
+  --video-scrim: rgb(7 19 25 / 0.6);
 }

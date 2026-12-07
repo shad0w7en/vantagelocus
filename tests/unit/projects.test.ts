@@ -67,13 +67,24 @@ describe('ordering and strict mode', () => {
   });
 });
 
-describe('shipped sample data', () => {
-  it('is valid and every entry is marked as a placeholder', () => {
-    const projects = loadProjects(projectInputs, false);
-    expect(projects.length).toBeGreaterThan(0);
-    expect(projects.every((p) => p.placeholder)).toBe(true);
+describe('shipped films', () => {
+  it('are the seven real films, valid in a strict build', () => {
+    const projects = loadProjects(projectInputs, true);
+    expect(projects).toHaveLength(7);
+    expect(projects.some((p) => p.placeholder)).toBe(false);
+    expect(projects.map((p) => p.youtubeId)).toEqual([
+      'Ruhjqt7rJe0',
+      'nv8bEuL7-EM',
+      'p6WD4C7_K5c',
+      'xUurj6pBFgM',
+      'THlTYOZJAwI',
+      'bnAslbry5uM',
+      'PedrKZADD1k',
+    ]);
   });
-  it('fails a strict build until real projects replace the samples', () => {
-    expect(() => loadProjects(projectInputs, true)).toThrow(/placeholder/i);
+  it('label the brand films as spec work, never as clients', () => {
+    for (const slug of ['black-musk', 'maggi', 'muscleblaze']) {
+      expect(projectInputs.find((p) => p.slug === slug)?.category).toBe('Spec ad');
+    }
   });
 });

@@ -67,9 +67,9 @@ describe('content schema', () => {
 });
 
 describe('shipped content and media', () => {
-  it('is valid, and every section is still flagged as a placeholder', () => {
+  it('is valid, with a real hero and the style and about text still placeholders', () => {
     const c = loadContent(contentInput, false);
-    expect(placeholderSections(c)).toEqual(['hero', 'hero video', 'style', 'about']);
+    expect(placeholderSections(c)).toEqual(['style', 'about']);
   });
   it('refers only to image files that exist', () => {
     expect(imageFiles('hero')).toContain(contentInput.hero.file);

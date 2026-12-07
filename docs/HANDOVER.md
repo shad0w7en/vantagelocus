@@ -56,4 +56,4 @@ Domain: `vantagelocus.in` is registered at Hostinger. Add the domain in Vercel (
 
 ## Still needed from you
 
-Real films (title, YouTube link, optional Instagram link, thumbnail), hero image, five style stills, About text, domain registrar and hosting accounts.
+Review the drafted film titles and descriptions in `src/data/projects.ts`; an Instagram reel or post link for each film that has one; five style stills and the 'How I shoot' text; About text.

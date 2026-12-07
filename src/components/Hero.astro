@@ -82,13 +82,17 @@ const video = hero.video;
   .hero[data-playing] .hero-video {
     opacity: 1;
   }
-  /* Cover the box at any aspect ratio, like object-fit: cover, so there are never black bars. */
+  /* Cover the box at any aspect ratio, like object-fit: cover, so there are never black bars, then
+     25% more, so YouTube's title bar (top) and logo (bottom corner) fall outside the visible area.
+     The larger layout size also makes YouTube choose a sharper stream. */
   .hero-video :global(iframe) {
+    --cover-w: max(100cqw, 177.78cqh);
+    --cover-h: max(100cqh, 56.25cqw);
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100cqw, 177.78cqh);
-    height: max(100cqh, 56.25cqw);
+    width: calc(var(--cover-w) * 1.25);
+    height: calc(var(--cover-h) * 1.25);
     transform: translate(-50%, -50%);
     border: 0;
     pointer-events: none;

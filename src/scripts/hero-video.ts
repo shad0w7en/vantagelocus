@@ -7,6 +7,8 @@ import {
 } from '../lib/hero-video';
 import { youtubeBackgroundUrl } from '../lib/urls';
 
+const REVEAL_DELAY_MS = 3500;
+
 const hero = document.querySelector<HTMLElement>('#top[data-video-id]');
 const holder = hero?.querySelector<HTMLElement>('[data-hero-video]');
 
@@ -33,16 +35,31 @@ function start(): void {
 
   const send = (message: string): void => frame.contentWindow?.postMessage(message, YOUTUBE_ORIGIN);
 
+  // YouTube shows a pause icon for about three seconds after playback starts, so the poster stays
+  // up a little longer and the video fades in once that has gone.
+  let revealed = false;
   window.addEventListener('message', (event) => {
-    if (event.source !== frame.contentWindow) return;
-    if (isPlayingMessage(event.origin, event.data)) hero.setAttribute('data-playing', '');
+    if (revealed || event.source !== frame.contentWindow) return;
+    if (!isPlayingMessage(event.origin, event.data)) return;
+    revealed = true;
+    setTimeout(() => {
+      hero.setAttribute('data-playing', '');
+    }, REVEAL_DELAY_MS);
   });
   frame.addEventListener('load', () => {
     send(listenMessage);
   });
   // Pause while the hero is off screen, so the video does not use the visitor's CPU and data for nothing.
+  // Resume only what this script paused: an unneeded playVideo makes YouTube flash its pause icon.
+  let pausedHere = false;
   new IntersectionObserver(([entry]) => {
-    send(commandMessage(entry?.isIntersecting ? 'playVideo' : 'pauseVideo'));
+    if (!entry?.isIntersecting) {
+      send(commandMessage('pauseVideo'));
+      pausedHere = true;
+    } else if (pausedHere) {
+      send(commandMessage('playVideo'));
+      pausedHere = false;
+    }
   }).observe(hero);
 
   holder.replaceChildren(frame);

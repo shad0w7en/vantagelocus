@@ -5,10 +5,8 @@ const cards = (page: Page) => page.locator('.card');
 test.describe('work grid', () => {
   test('shows every project as a button, with no purchase or sign-in UI', async ({ page }) => {
     await page.goto('/');
-    await expect(cards(page)).toHaveCount(6);
-    await expect(
-      page.getByRole('button', { name: /Play Placeholder film 1/ }).first(),
-    ).toBeVisible();
+    await expect(cards(page)).toHaveCount(7);
+    await expect(page.getByRole('button', { name: /Play Black Musk/ })).toBeVisible();
     for (const word of ['cart', 'checkout', 'buy', 'sign up', 'log in', 'newsletter', 'cookie']) {
       await expect(page.locator('body')).not.toContainText(new RegExp(`\\b${word}\\b`, 'i'));
     }
@@ -84,25 +82,31 @@ test.describe('work grid', () => {
 });
 
 test.describe('video player', () => {
-  test('opens on click, embeds the full video, shows Instagram link when present', async ({
-    page,
-  }) => {
+  test('opens on click and embeds the full video', async ({ page }) => {
     await page.goto('/');
     await cards(page).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     const frame = dialog.locator('iframe');
     await expect(frame).toHaveCount(1);
-    expect(await frame.getAttribute('src')).toContain('youtube-nocookie.com/embed/');
-    await expect(dialog.getByRole('link', { name: /View on Instagram/ })).toBeVisible();
+    expect(await frame.getAttribute('src')).toContain('youtube-nocookie.com/embed/Ruhjqt7rJe0');
     await expect(dialog.getByRole('link', { name: /Watch on YouTube/ })).toBeVisible();
-    await expect(page).toHaveURL(/#work\/.+/);
+    await expect(page).toHaveURL(/#work\/black-musk$/);
   });
 
-  test('hides the Instagram link for a project without one', async ({ page }) => {
+  test('shows "View on Instagram" only for films that have an Instagram link', async ({ page }) => {
     await page.goto('/');
-    await cards(page).nth(3).click();
-    await expect(page.getByRole('link', { name: /View on Instagram/ })).toBeHidden();
+    const count = await cards(page).count();
+    for (let i = 0; i < count; i++) {
+      const card = cards(page).nth(i);
+      const hasInstagram = (await card.getAttribute('data-instagram-url')) !== null;
+      await card.click();
+      const link = page.getByRole('dialog').getByRole('link', { name: /View on Instagram/ });
+      if (hasInstagram) await expect(link).toBeVisible();
+      else await expect(link).toBeHidden();
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toBeHidden();
+    }
   });
 
   test('Escape closes it, removes the video, and returns focus to the card', async ({ page }) => {
