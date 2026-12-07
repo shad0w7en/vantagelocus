@@ -162,3 +162,4 @@ Approved 7 Dec 2026 ("approved, go ahead"). Night is the default theme. The hero
 ## Built differently from the plan
 
 - Footer: the full lockup's role line would be about 4 px tall at footer size, so the footer uses the wordmark with "Photographer & Cinematographer" set as real text below it. The lockup stays in `assets/brand/logo-lockup.svg` for print and the share image.
+- Footer logo (owner's request, 7 Dec 2026): the original camera-sketch logo with the script "Vantage Locus", redrawn in one colour that follows the theme (not its green and brown). The tagline "Your Story, Our Lens." sits under it as text, because inside the drawing it would be about 3 px tall at footer size. The header keeps the slim wordmark. The full camera logo with its tagline is in `assets/brand/logo-camera.svg`.

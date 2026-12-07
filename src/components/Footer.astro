@@ -1,5 +1,5 @@
 ---
-import wordmarkSvg from '../assets/brand/logo-wordmark.svg?raw';
+import cameraLogoSvg from '../assets/brand/logo-camera.svg?raw';
 import { SITE } from '../lib/site';
 import { mailtoHref } from '../lib/urls';
 import Icon from './Icon.astro';
@@ -10,8 +10,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="inner">
     <div class="brand">
-      <div class="logo" role="img" aria-label={SITE.name} set:html={wordmarkSvg} />
-      <p class="role">Photographer &amp; Cinematographer</p>
+      <div class="logo" role="img" aria-label={SITE.name} set:html={cameraLogoSvg} />
       <p class="tagline">{SITE.tagline}</p>
     </div>
     <nav class="cols" aria-label="Contact and links">
@@ -62,28 +61,23 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 2.5rem;
   }
-  /* At footer size the lockup's role line would be too small to read, so it is set as text. */
+  /* The camera-sketch logo, in the theme's text colour. Its tagline is set as text below, because
+     at this size the tagline inside the drawing would be too small to read. */
   .logo {
-    height: 1.25rem;
+    width: 10rem;
     color: var(--text);
   }
   .logo :global(svg) {
-    height: 100%;
-    width: auto;
-  }
-  .role {
-    margin-top: 0.6rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
+    width: 100%;
+    height: auto;
   }
   .tagline {
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
     font-family: var(--font-display);
-    font-style: italic;
     font-weight: 500;
-    font-size: 1.0625rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
     color: var(--muted);
   }
   .cols {

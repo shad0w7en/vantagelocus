@@ -60,3 +60,4 @@
 - **QR code** is drawn in `currentColor` on a transparent tile: white on the dark themes, dark on Day. A unit test decodes both polarities (jsQR's `onlyInvert` mode is broken, so the test checks that the plain pass fails and `attemptBoth` succeeds).
 - **Logo** redrawn from the visiting card: Cormorant Garamond wordmark, thin rule, Poppins role line, converted to outlines with opentype.js (a one-off script, not a project dependency). Share image and favicon regenerated.
 - **Fonts:** `@fontsource/cormorant-garamond` and `@fontsource/poppins` replace Newsreader and Public Sans. Latin subsets only.
+- **Camera logo back in the footer** (owner's request): the v1 single-colour redraw of the original logo (spelled "LENS"), in `currentColor`. The wordmark stays in the header, where the sketch would be too fine at 18 px.
