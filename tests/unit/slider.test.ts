@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { FILMS_PER_PAGE, chunk, clampIndex, dotLabel, nearestIndex } from '../../src/lib/slider';
+import {
+  FILMS_PER_PAGE,
+  ROTATE_MS,
+  chunk,
+  clampIndex,
+  dotLabel,
+  loopIndex,
+  loopPages,
+  nearestIndex,
+} from '../../src/lib/slider';
 
 describe('work slider logic', () => {
   it('shows six films per page', () => {
@@ -45,5 +54,37 @@ describe('work slider logic', () => {
     expect(dotLabel(1, 6, 7)).toBe('Show film 7 of 7');
     expect(dotLabel(1, 6, 9)).toBe('Show films 7 to 9 of 9');
     expect(dotLabel(2, 1, 7)).toBe('Show film 3 of 7');
+  });
+});
+
+describe('looping pages', () => {
+  it('keeps every page full by wrapping to the first films', () => {
+    const pages = loopPages([1, 2, 3, 4, 5, 6, 7], 6);
+    expect(pages.map((p) => p.map((s) => s.item))).toEqual([
+      [1, 2, 3, 4, 5, 6],
+      [7, 1, 2, 3, 4, 5],
+    ]);
+    expect(pages[1]?.map((s) => s.repeat)).toEqual([false, true, true, true, true, true]);
+    expect(pages[0]?.some((s) => s.repeat)).toBe(false);
+  });
+  it('needs no repeats when the films fill whole pages, or fit on one', () => {
+    const twelve = loopPages(
+      Array.from({ length: 12 }, (_, i) => i),
+      6,
+    );
+    expect(twelve.flat().some((s) => s.repeat)).toBe(false);
+    const four = loopPages([1, 2, 3, 4], 6);
+    expect(four).toEqual([[1, 2, 3, 4].map((item) => ({ item, repeat: false }))]);
+    expect(loopPages([], 6)).toEqual([]);
+  });
+  it('maps positions past the end back to the start, and before the start to the end', () => {
+    expect(loopIndex(2, 2)).toBe(0);
+    expect(loopIndex(3, 2)).toBe(1);
+    expect(loopIndex(-1, 2)).toBe(1);
+    expect(loopIndex(1, 7)).toBe(1);
+    expect(loopIndex(5, 0)).toBe(0);
+  });
+  it('rotates slowly enough to read, with a pause control', () => {
+    expect(ROTATE_MS).toBeGreaterThanOrEqual(5000);
   });
 });

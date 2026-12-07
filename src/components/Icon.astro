@@ -2,7 +2,15 @@
 /** Thin line icons, drawn in currentColor so they follow the text around them. Always decorative. */
 interface Props {
   name:
-    'mail' | 'instagram' | 'youtube' | 'arrow-down' | 'palette' | 'chevron-left' | 'chevron-right';
+    | 'mail'
+    | 'instagram'
+    | 'youtube'
+    | 'arrow-down'
+    | 'palette'
+    | 'chevron-left'
+    | 'chevron-right'
+    | 'pause'
+    | 'play';
   size?: number;
   class?: string;
 }
@@ -49,6 +57,8 @@ const { name, size = 18, class: className } = Astro.props;
   )}
   {name === 'chevron-left' && <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />}
   {name === 'chevron-right' && <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />}
+  {name === 'pause' && <path d="M9 6.5v11M15 6.5v11" />}
+  {name === 'play' && <path d="M8.5 6v12l9.5-6z" />}
   {name === 'palette' && (
     <>
       <circle cx="12" cy="12" r="8.5" />

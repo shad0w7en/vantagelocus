@@ -6,11 +6,13 @@ import type { Project } from '../lib/projects';
 
 interface Props {
   project: Project;
+  /** A film repeated from the start of the list to keep the slider's last page full. */
+  repeat?: boolean;
 }
-const { project } = Astro.props;
+const { project, repeat = false } = Astro.props;
 ---
 
-<li class="card-item">
+<li class="card-item" data-repeat={repeat ? '' : undefined}>
   <button
     type="button"
     class="card"
@@ -28,6 +30,12 @@ const { project } = Astro.props;
         widths={[480, 800, 1200]}
         sizes="(min-width: 40rem) 33vw, 85vw"
       />
+      {/* Hover caption: the title and line slide up over the picture. The same words are in the
+          button's name below, so the caption is hidden from screen readers. */}
+      <span class="caption" aria-hidden="true">
+        <span class="caption-title">{project.title}</span>
+        <span class="caption-text">{project.description}</span>
+      </span>
       <span class="play" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
           <path d="M8 5.5v13l11-6.5z" fill="currentColor"></path>
@@ -80,7 +88,36 @@ const { project } = Astro.props;
     height: 100%;
     object-fit: cover;
     filter: brightness(0.92);
-    transition: filter 200ms ease-out;
+    transition:
+      filter 300ms ease-out,
+      transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* The caption sits on a dark fade at the foot of the picture, inside the frame, so it never
+     covers a neighbouring film. */
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 0.2rem;
+    padding: 2.5rem 1rem 0.9rem;
+    color: var(--on-video);
+    text-align: left;
+    background: linear-gradient(to top, rgb(7 19 25 / 0.88), rgb(7 19 25 / 0));
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 300ms ease-out,
+      transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .caption-title {
+    font-size: var(--step-small);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .caption-text {
+    font-size: var(--step-label);
+    font-weight: 300;
+    line-height: 1.4;
   }
   .play {
     position: absolute;
@@ -126,18 +163,30 @@ const { project } = Astro.props;
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
+  /* Hover and keyboard focus: the picture zooms inside its frame (the frame never moves), and
+     the caption and play mark appear. */
   .card:focus-visible .frame :global(img) {
     filter: brightness(1.05);
+    transform: scale(1.06);
   }
-  .card:focus-visible .play {
+  .card:focus-visible .play,
+  .card:focus-visible .caption {
     opacity: 1;
+  }
+  .card:focus-visible .caption {
+    transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
     .card:hover .frame :global(img) {
       filter: brightness(1.05);
+      transform: scale(1.06);
     }
-    .card:hover .play {
+    .card:hover .play,
+    .card:hover .caption {
       opacity: 1;
+    }
+    .card:hover .caption {
+      transform: none;
     }
   }
   /* Touch screens have no hover, so the play mark is always shown there. */
@@ -148,8 +197,13 @@ const { project } = Astro.props;
   }
   @media (prefers-reduced-motion: reduce) {
     .frame :global(img),
-    .play {
+    .play,
+    .caption {
       transition: none;
+    }
+    .card:hover .frame :global(img),
+    .card:focus-visible .frame :global(img) {
+      transform: none;
     }
   }
 </style>

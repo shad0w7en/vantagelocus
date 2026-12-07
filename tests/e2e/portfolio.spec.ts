@@ -1,13 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import { revealWork } from './helpers';
 
-const cards = (page: Page) => page.locator('.card');
+/** Each film once: leaves out the repeats that keep the slider's last page full, and the loop's copy. */
+const cards = (page: Page) =>
+  page.locator('[data-page]:not([data-clone]) li:not([data-repeat]) .card');
 
 test.describe('work grid', () => {
   test('shows every project as a button, with no purchase or sign-in UI', async ({ page }) => {
     await page.goto('/');
     await expect(cards(page)).toHaveCount(7);
-    await expect(page.getByRole('button', { name: /Play Black Musk/ })).toBeVisible();
+    await expect(cards(page).first()).toHaveAccessibleName(/Play Black Musk/);
+    await expect(cards(page).first()).toBeVisible();
     for (const word of ['cart', 'checkout', 'buy', 'sign up', 'log in', 'newsletter', 'cookie']) {
       await expect(page.locator('body')).not.toContainText(new RegExp(`\\b${word}\\b`, 'i'));
     }
@@ -66,7 +69,7 @@ test.describe('work grid', () => {
     });
   }
 
-  test('desktop: the arrows and dots move to the next six films', async ({ page }, info) => {
+  test('desktop: the arrows and dots loop through full pages of six', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'desktop layout');
     await page.goto('/');
     const prev = page.getByRole('button', { name: 'Previous films' });
@@ -75,17 +78,59 @@ test.describe('work grid', () => {
     await expect(dots).toHaveCount(2);
     await expect(dots.first()).toHaveAttribute('aria-current', 'true');
     await expect(dots.first()).toHaveAccessibleName('Show films 1 to 6 of 7');
-    await expect(prev).toBeDisabled();
+    await expect(prev).toBeEnabled();
     await next.click();
     await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
-    await expect(next).toBeDisabled();
+    // Page 2 is full: film 7, then films 1 to 5 again.
     await expect(async () => {
-      const seventh = (await frames(page))[6];
-      expect(seventh && visibleIn(seventh, 1440)).toBe(true);
+      const all = await frames(page);
+      expect(all[6] && visibleIn(all[6], 1440)).toBe(true);
+      expect(all.filter((f) => visibleIn(f, 1440))).toHaveLength(6);
     }).toPass();
+    // Next from the last page wraps to the first, landing on the real page 1.
+    await next.click();
+    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+    await expect
+      .poll(() => page.locator('[data-viewport]').evaluate((el) => el.scrollLeft))
+      .toBeLessThan(2);
+    // Previous from the first page wraps to the last.
+    await prev.click();
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
     await dots.first().click();
     await expect(dots.first()).toHaveAttribute('aria-current', 'true');
-    await expect(prev).toBeDisabled();
+  });
+
+  test('moves on its own every 6 seconds, and stops when paused', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'desktop layout');
+    await page.clock.install();
+    await page.goto('/');
+    await page.locator('#work').scrollIntoViewIfNeeded();
+    await page.mouse.move(5, 5);
+    const dots = page.locator('[data-dots] button');
+    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+    await page.clock.runFor(6500);
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+    // Pausing stops it for good, even after the pointer and focus leave.
+    await page.getByRole('button', { name: 'Pause slideshow' }).click();
+    const play = page.getByRole('button', { name: 'Play slideshow' });
+    await expect(play).toBeVisible();
+    await play.blur();
+    await page.mouse.move(5, 5);
+    await page.clock.runFor(20000);
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('does not move while the pointer is over the films', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'desktop layout');
+    await page.clock.install();
+    await page.goto('/');
+    await page.locator('#work').scrollIntoViewIfNeeded();
+    await cards(page).first().hover();
+    await page.clock.runFor(20000);
+    await expect(page.locator('[data-dots] button').first()).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
   });
 
   test('phone: one film at a time with the next one peeking, and Next moves one film', async ({
@@ -123,9 +168,11 @@ test.describe('work grid', () => {
     await page.goto('/');
     await expect(page.locator('#work')).not.toHaveAttribute('data-reveal', /.*/);
     await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '1');
+    // The slideshow starts paused.
+    await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeAttached();
   });
 
-  test('hover and focus change the picture, not the size or position of the card', async ({
+  test('hover and focus zoom the picture and show the title on it, without moving the card', async ({
     page,
   }, info) => {
     test.skip(info.project.name !== 'desktop', 'hover is a desktop behaviour');
@@ -138,8 +185,14 @@ test.describe('work grid', () => {
     await page.waitForTimeout(300);
     expect(await card.boundingBox()).toEqual(before);
     await expect(card.locator('.play')).toHaveCSS('opacity', '1');
+    await expect(card.locator('.caption')).toHaveCSS('opacity', '1');
+    await expect(card.locator('.caption')).toContainText('Maggi');
+    await expect(card.locator('img')).not.toHaveCSS('transform', 'none');
+    // The zoom stays inside the frame.
+    await expect(card.locator('.frame')).toHaveCSS('overflow', 'hidden');
     await cards(page).nth(2).focus();
     await page.waitForTimeout(300);
+    await expect(cards(page).nth(2).locator('.caption')).toHaveCSS('opacity', '1');
     const z = await cards(page)
       .nth(2)
       .evaluate((el) => getComputedStyle(el.parentElement ?? el).zIndex);
@@ -382,6 +435,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#contact .qr svg')).toBeVisible();
     await expect(page.locator('#theme')).toBeHidden();
     await expect(page.locator('[data-controls]')).toBeHidden();
+    await expect(page.locator('[data-clone]')).toBeHidden();
     await expect(page.locator('.page-grid > li').first()).toHaveCSS('opacity', '1');
   });
 });

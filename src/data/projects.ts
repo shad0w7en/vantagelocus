@@ -9,7 +9,7 @@ import type { ProjectInput } from '../lib/projects';
  * Titles, categories and descriptions below are drafts written from what each video shows
  * (7 Dec 2026), for the owner to review. The brand films are personal spec work, not client work
  * (owner's answer, 7 Dec 2026), so their category says "Spec ad". Thumbnails are each video's
- * YouTube thumbnail.
+ * YouTube thumbnail. Order: spec ads first, then travel (owner's choice, 7 Dec 2026).
  */
 export const projectInputs: ProjectInput[] = [
   {
@@ -26,19 +26,6 @@ export const projectInputs: ProjectInput[] = [
     order: 1,
   },
   {
-    slug: 'kuari',
-    title: 'Kuari',
-    category: 'Travel',
-    description: 'A mountain trek, filmed on the trail.',
-    thumbnail: {
-      file: 'kuari.jpg',
-      alt: 'A trekker in a beanie and mirrored sunglasses with a backpack, on a forest trail',
-    },
-    youtubeId: 'nv8bEuL7-EM',
-    featured: true,
-    order: 2,
-  },
-  {
     slug: 'maggi',
     title: 'Maggi',
     category: 'Spec ad',
@@ -49,7 +36,7 @@ export const projectInputs: ProjectInput[] = [
     },
     youtubeId: 'p6WD4C7_K5c',
     featured: true,
-    order: 3,
+    order: 2,
   },
   {
     slug: 'muscleblaze',
@@ -61,6 +48,19 @@ export const projectInputs: ProjectInput[] = [
       alt: 'A man lying back on a gym machine in low light',
     },
     youtubeId: 'xUurj6pBFgM',
+    featured: true,
+    order: 3,
+  },
+  {
+    slug: 'kuari',
+    title: 'Kuari',
+    category: 'Travel',
+    description: 'A mountain trek, filmed on the trail.',
+    thumbnail: {
+      file: 'kuari.jpg',
+      alt: 'A trekker in a beanie and mirrored sunglasses with a backpack, on a forest trail',
+    },
+    youtubeId: 'nv8bEuL7-EM',
     order: 4,
   },
   {

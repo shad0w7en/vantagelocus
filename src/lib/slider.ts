@@ -37,3 +37,34 @@ export function dotLabel(index: number, perStep: number, total: number): string 
     ? `Show film ${String(first)} of ${String(total)}`
     : `Show films ${String(first)} to ${String(last)} of ${String(total)}`;
 }
+
+export interface Slot<T> {
+  item: T;
+  /** True when the slot repeats a film from the start of the list, to keep the last page full. */
+  repeat: boolean;
+}
+
+/**
+ * Pages for a looping slider: every page is full. Past the end of the list the films wrap round to
+ * the start (7 films in sixes: 1-6, then 7 and 1-5), so no page is ever half empty. With no more
+ * films than one page holds, there is a single page and nothing repeats.
+ */
+export function loopPages<T>(items: readonly T[], size: number): Slot<T>[][] {
+  const pages = chunk(items, size);
+  if (pages.length < 2) return pages.map((page) => page.map((item) => ({ item, repeat: false })));
+  return pages.map((_, p) =>
+    Array.from({ length: size }, (_, j) => {
+      const position = p * size + j;
+      return { item: items[position % items.length] as T, repeat: position >= items.length };
+    }),
+  );
+}
+
+/** Where a loop lands: positions past the real ones are clones of the start, so map them back. */
+export function loopIndex(index: number, realCount: number): number {
+  if (realCount < 1) return 0;
+  return ((index % realCount) + realCount) % realCount;
+}
+
+/** Milliseconds between automatic moves. Over 5 s, so WCAG 2.2.2 requires the pause button it has. */
+export const ROTATE_MS = 6000;

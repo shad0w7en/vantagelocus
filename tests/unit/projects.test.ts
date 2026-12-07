@@ -74,12 +74,24 @@ describe('shipped films', () => {
     expect(projects.some((p) => p.placeholder)).toBe(false);
     expect(projects.map((p) => p.youtubeId)).toEqual([
       'Ruhjqt7rJe0',
-      'nv8bEuL7-EM',
       'p6WD4C7_K5c',
       'xUurj6pBFgM',
+      'nv8bEuL7-EM',
       'THlTYOZJAwI',
       'bnAslbry5uM',
       'PedrKZADD1k',
+    ]);
+  });
+  it('put the spec ads first, then travel (owner’s order)', () => {
+    const categories = loadProjects(projectInputs, true).map((p) => p.category);
+    expect(categories).toEqual([
+      'Spec ad',
+      'Spec ad',
+      'Spec ad',
+      'Travel',
+      'Travel',
+      'Travel',
+      'Travel',
     ]);
   });
   it('label the brand films as spec work, never as clients', () => {

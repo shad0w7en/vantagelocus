@@ -175,3 +175,11 @@ Owner's request and answers, 7 Dec 2026:
 - **Reduced motion:** no reveal and no smooth slide; pages jump.
 - **More than 8 steps:** the dots become a "3 / 12" counter.
 - The 4-column layout for very wide screens is dropped: 6 per page in every desktop width.
+
+## Change, 7 Dec 2026: looping Work slider, zoom hover, film order
+
+Owner's choices, replacing the parts of the change above that conflict:
+
+- **Order:** the spec ads first (Black Musk, Maggi, MuscleBlaze), then travel (Kuari, Pahad, Kashmir, Shikara).
+- **Looping slider that moves on its own:** every page is full. Past the last film the list wraps to the first, so with 7 films page 2 is Shikara then films 1 to 5. The slider moves forward every 6 seconds and loops for ever; Next on the last page and Previous on the first wrap round. It stops while the pointer is over the films, while anything in it has keyboard focus, while it is touched, while a film plays, while Work is off screen and while the tab is hidden. A pause button stops it for good (WCAG 2.2.2); with reduced motion it starts paused. Phones show one film at a time and wrap the same way.
+- **Hover:** the picture zooms slightly inside its frame (the frame never moves or grows), and the title and one-line description slide up over the foot of the picture on a dark fade. Keyboard focus does the same. The title and category stay below the frame for touch screens.

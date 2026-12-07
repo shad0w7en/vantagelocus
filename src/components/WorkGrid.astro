@@ -1,14 +1,16 @@
 ---
 import ProjectCard from './ProjectCard.astro';
 import Icon from './Icon.astro';
-import { FILMS_PER_PAGE, chunk } from '../lib/slider';
+import { FILMS_PER_PAGE, loopPages } from '../lib/slider';
 import type { Project } from '../lib/projects';
 
 interface Props {
   projects: Project[];
 }
 const { projects } = Astro.props;
-const pages = chunk(projects, FILMS_PER_PAGE);
+// Every page is full: past the last film the list wraps to the first (owner's choice, 7 Dec 2026).
+const pages = loopPages(projects, FILMS_PER_PAGE);
+const firstPage = pages[0] ?? [];
 ---
 
 <section class="work" id="work" aria-labelledby="work-title" data-work>
@@ -27,12 +29,23 @@ const pages = chunk(projects, FILMS_PER_PAGE);
           data-page
         >
           <ul class="page-grid">
-            {page.map((project) => (
-              <ProjectCard project={project} />
+            {page.map((slot) => (
+              <ProjectCard project={slot.item} repeat={slot.repeat} />
             ))}
           </ul>
         </div>
       ))}
+      {/* A copy of page 1 after the last page, so the loop can slide forward onto it and then jump
+          back to the real page 1 unseen. Inert and hidden from screen readers; shown by the script. */}
+      {pages.length > 1 && (
+        <div class="page" data-page data-clone aria-hidden="true" inert hidden>
+          <ul class="page-grid">
+            {firstPage.map((slot) => (
+              <ProjectCard project={slot.item} repeat />
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
     <div class="controls" data-controls hidden>
       <button type="button" class="arrow" data-prev aria-label="Previous films">
@@ -42,6 +55,11 @@ const pages = chunk(projects, FILMS_PER_PAGE);
       <p class="counter" data-counter aria-hidden="true"></p>
       <button type="button" class="arrow" data-next aria-label="Next films">
         <Icon name="chevron-right" size={22} />
+      </button>
+      {/* The films move on their own every few seconds; WCAG 2.2.2 needs a way to stop them. */}
+      <button type="button" class="arrow toggle" data-toggle aria-label="Pause slideshow">
+        <Icon name="pause" size={18} class="when-playing" />
+        <Icon name="play" size={18} class="when-paused" />
       </button>
     </div>
   </div>
@@ -86,11 +104,19 @@ const pages = chunk(projects, FILMS_PER_PAGE);
     column-gap: var(--gap);
     row-gap: clamp(1.75rem, 3vw, 2.5rem);
   }
-  /* Phones: one film at a time with a peek of the next; every film is a snap point. */
+  .page[hidden] {
+    display: none;
+  }
+  /* Phones: one film at a time with a peek of the next; every film is a snap point. Repeats are
+     left out, except the copy of film 1 at the very end that lets the loop wrap. */
   @media (max-width: 39.99rem) {
     .page {
       flex: none;
       scroll-snap-align: none;
+    }
+    .page:not([data-clone]) > .page-grid > :global(li[data-repeat]),
+    .page[data-clone] > .page-grid > :global(li:not(:first-child)) {
+      display: none;
     }
     .page-grid {
       grid-template-columns: none;
@@ -133,6 +159,16 @@ const pages = chunk(projects, FILMS_PER_PAGE);
   .arrow:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+  .toggle {
+    margin-left: 0.5rem;
+  }
+  .toggle :global(.when-paused),
+  .slider[data-paused] .toggle :global(.when-playing) {
+    display: none;
+  }
+  .slider[data-paused] .toggle :global(.when-paused) {
+    display: inline-block;
   }
   .dots {
     display: flex;
