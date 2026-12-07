@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isValidYoutubeId } from './urls';
 
 const image = z.object({
   file: z.string().min(1),
@@ -8,7 +9,7 @@ const image = z.object({
 /** The YouTube video that plays behind the hero, optionally only one stretch of it. */
 const heroVideo = z
   .object({
-    youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'youtubeId must be the 11-character id'),
+    youtubeId: z.string().refine(isValidYoutubeId, 'youtubeId must be the 11-character id'),
     start: z.number().int().nonnegative().optional(),
     end: z.number().int().positive().optional(),
   })

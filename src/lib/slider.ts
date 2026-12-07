@@ -23,11 +23,6 @@ export function nearestIndex(positions: readonly number[], scrollLeft: number): 
   return best;
 }
 
-/** Keeps an index inside 0 … count - 1. */
-export function clampIndex(index: number, count: number): number {
-  return Math.min(Math.max(index, 0), Math.max(count - 1, 0));
-}
-
 /** Words for a dot button: a page of films on wide screens, a single film on phones. */
 export function dotLabel(index: number, perStep: number, total: number): string {
   if (perStep === 1) return `Show film ${String(index + 1)} of ${String(total)}`;

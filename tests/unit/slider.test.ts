@@ -3,7 +3,6 @@ import {
   FILMS_PER_PAGE,
   ROTATE_MS,
   chunk,
-  clampIndex,
   dotLabel,
   loopIndex,
   loopPages,
@@ -40,13 +39,6 @@ describe('work slider logic', () => {
     expect(nearestIndex([0, 1000, 2000], 640)).toBe(1);
     expect(nearestIndex([0, 1000, 2000], 2400)).toBe(2);
     expect(nearestIndex([], 100)).toBe(0);
-  });
-
-  it('keeps an index in range', () => {
-    expect(clampIndex(-1, 3)).toBe(0);
-    expect(clampIndex(5, 3)).toBe(2);
-    expect(clampIndex(1, 3)).toBe(1);
-    expect(clampIndex(0, 0)).toBe(0);
   });
 
   it('labels each dot by the films it shows', () => {
