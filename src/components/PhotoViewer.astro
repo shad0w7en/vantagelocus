@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+---
+
+{/* Filled and opened by src/scripts/photos.ts. */}
+<dialog id="viewer" class="viewer" aria-label="Photo viewer">
+  <figure class="figure">
+    {/* src and alt are set when a photo opens. */}
+    <img data-image alt="" decoding="async" />
+    <figcaption class="caption" data-caption hidden></figcaption>
+  </figure>
+  <p class="count" data-count aria-live="polite"></p>
+  <button type="button" class="nav prev" data-prev aria-label="Previous photo">
+    <Icon name="chevron-left" size={26} />
+  </button>
+  <button type="button" class="nav next" data-next aria-label="Next photo">
+    <Icon name="chevron-right" size={26} />
+  </button>
+  <button type="button" class="nav close" data-close aria-label="Close photo">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path
+        d="M5 5l14 14M19 5L5 19"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        fill="none"
+      ></path>
+    </svg>
+  </button>
+</dialog>
+
+<style>
+  /* Always dark, whatever the theme, so the photo is seen on neutral black-blue. */
+  .viewer {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--on-video);
+    background: transparent;
+  }
+  .viewer::backdrop {
+    background: rgb(7 19 25 / 0.95);
+  }
+  .figure {
+    position: absolute;
+    inset: 3.5rem 4.5rem 3.5rem;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    place-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    pointer-events: none;
+  }
+  .figure img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: auto;
+  }
+  .caption {
+    max-width: 60ch;
+    font-size: var(--step-small);
+    text-align: center;
+  }
+  .caption[hidden] {
+    display: none;
+  }
+  .count {
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    margin: 0;
+    font-size: var(--step-label);
+    letter-spacing: var(--tracking-label);
+    transform: translateX(-50%);
+  }
+  .nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: #ffffff;
+    background: rgb(7 19 25 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .nav:hover {
+    border-color: #ffffff;
+  }
+  .nav:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+  .prev,
+  .next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .prev {
+    left: 1rem;
+  }
+  .next {
+    right: 1rem;
+  }
+  .close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  /* Phones: the arrows move to the foot so the photo can use the full width; swipe works too. */
+  @media (max-width: 39.99rem) {
+    .figure {
+      inset: 3.5rem 0.5rem 4.5rem;
+    }
+    .prev,
+    .next {
+      top: auto;
+      bottom: 1rem;
+      transform: none;
+    }
+    .prev {
+      left: calc(50% - 3.5rem);
+    }
+    .next {
+      right: calc(50% - 3.5rem);
+    }
+  }
+</style>

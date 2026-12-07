@@ -11,12 +11,13 @@ const hero = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/hero/*.{jpg,jpeg,png,webp,avif,svg}',
   { eager: true },
 ) as Modules;
-const style = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/style/*.{jpg,jpeg,png,webp,avif,svg}',
+
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photos/*/*.{jpg,jpeg,png,webp,avif,svg}',
   { eager: true },
 ) as Modules;
 
-const folders = { frames, hero, style } as const;
+const folders = { frames, hero, photos } as const;
 export type MediaFolder = keyof typeof folders;
 
 /** Looks up an image by folder and file name. Fails the build with a clear message if it is missing. */

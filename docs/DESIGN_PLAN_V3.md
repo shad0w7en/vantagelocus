@@ -183,3 +183,18 @@ Owner's choices, replacing the parts of the change above that conflict:
 - **Order:** the spec ads first (Black Musk, Maggi, MuscleBlaze), then travel (Kuari, Pahad, Kashmir, Shikara).
 - **Looping slider that moves on its own:** every page is full. Past the last film the list wraps to the first, so with 7 films page 2 is Shikara then films 1 to 5. The slider moves forward every 6 seconds and loops for ever; Next on the last page and Previous on the first wrap round. It stops while the pointer is over the films, while anything in it has keyboard focus, while it is touched, while a film plays, while Work is off screen and while the tab is hidden. A pause button stops it for good (WCAG 2.2.2); with reduced motion it starts paused. Phones show one film at a time and wrap the same way.
 - **Hover:** the picture zooms slightly inside its frame (the frame never moves or grows), and the title and one-line description slide up over the foot of the picture on a dark fade. Keyboard focus does the same. The title and category stay below the frame for touch screens.
+
+## Change, 7 Dec 2026: Photographs section, "Photographer & Filmmaker"
+
+Approved by the owner ("Photographer & Filmmaker, go with your plan", 7 Dec 2026). Replaces the "How I shoot" style strip and the rule that photography is only one line in About.
+
+- **Title:** "Photographer & Filmmaker" in the hero, page title, meta description and structured data.
+- **Place:** a "Photographs" section straight after Work, with a "Photos" link in the header between Work and About. Films and photos stay separate: films open the player, photos open a viewer.
+- **Categories:** buttons for All, Travel, Product and Events (the owner's "functions"); a category shows only when it has photos. Further categories can be added in one list.
+- **Layout:** justified rows that keep each photo's own shape, so portrait and landscape shots are not cropped badly; every row fills the width to the same edges as the Work grid. Each photo's frame uses the nearest common shape (2:3, 3:4, 4:5, 1:1, 4:3, 3:2, 16:9 or 2:1), because the CSP allows no inline styles.
+- **Amount:** 12 photos show first, then "Show more" adds 12 at a time. Without JavaScript every photo shows and the category buttons are hidden.
+- **Viewer:** clicking a photo opens it large in a dialog with its caption and an "n of total" count. Previous and next buttons, arrow keys and swipe move through the photos shown in the current category, wrapping at the ends; Escape or the close button closes it and focus returns to the photo. Each photo is a link to the large file, so it still opens without JavaScript.
+- **Hover:** the same as Work: the picture zooms slightly inside its frame, which never moves; a caption, if the photo has one, slides up over it.
+- **Files:** photos are self-hosted in `src/assets/photos/<category>/`, resized to AVIF and WebP at several widths, and lazy-loaded. One line per photo in `src/data/photos.ts` gives the category, alt text and an optional caption.
+- **Until the owner's photos arrive** the section shows marked placeholder frames, and the strict build fails, as for the other placeholders.
+- **Events:** photos where guests can be recognised need their permission; client or event names appear only with the owner's say-so.

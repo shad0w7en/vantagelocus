@@ -41,6 +41,8 @@ test.describe('work grid', () => {
       test.skip(info.project.name !== 'desktop', 'viewport is set explicitly; run once');
       await page.setViewportSize({ width, height });
       await page.goto('/');
+      // Measure after the films have risen into place: mid-reveal they sit at staggered heights.
+      await revealWork(page);
       const all = await frames(page);
       const shown = all.filter((b) => visibleIn(b, width));
       expect(shown).toHaveLength(6);

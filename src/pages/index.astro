@@ -4,34 +4,44 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import PlayerDialog from '../components/PlayerDialog.astro';
-import StyleStrip from '../components/StyleStrip.astro';
+import Photos from '../components/Photos.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../lib/site';
 import { loadProjects } from '../lib/projects';
-import { loadContent } from '../lib/content';
+import { loadContent, placeholderSections } from '../lib/content';
+import { loadPhotos } from '../lib/photos';
 import { projectInputs } from '../data/projects';
 import { contentInput } from '../data/content';
+import { photosInput } from '../data/photos';
 
 // Validates the data at build time. In strict mode it rejects any placeholder that remains.
 const strict = process.env['STRICT'] === '1';
 const projects = loadProjects(projectInputs, strict);
-const content = loadContent(contentInput, strict);
+const content = loadContent(contentInput, false);
+const photos = loadPhotos(photosInput, false);
+// Name every unfinished section at once, not only the first.
+const unfinished = [...placeholderSections(content), ...(photos.placeholder ? ['photos'] : [])];
+if (strict && unfinished.length > 0) {
+  throw new Error(`Strict build: placeholder content remains in: ${unfinished.join(', ')}`);
+}
 ---
 
 <Base
   title={`${SITE.person}, ${SITE.role} | ${SITE.name}`}
-  description={`${SITE.person} is a filmmaker based in Delhi, available pan-India. Watch his full films.`}
+  description={`${SITE.person} is a photographer and filmmaker based in Delhi, available pan-India. Watch his films and see his photographs.`}
 >
   <Header />
   <main id="main">
     <Hero hero={content.hero} />
     <WorkGrid projects={projects} />
-    <StyleStrip style={content.style} />
+    <Photos photos={photos.photos} />
     <About about={content.about} />
     <Contact />
   </main>
   <Footer />
   <PlayerDialog />
+  <PhotoViewer />
 </Base>

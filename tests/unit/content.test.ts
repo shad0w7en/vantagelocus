@@ -15,14 +15,6 @@ const real: ContentInput = {
     alt: 'Uttam filming on a rooftop at dusk',
     video: { youtubeId: 'abcdefghijk', start: 5, end: 25 },
   },
-  style: {
-    heading: 'How I shoot',
-    paragraphs: ['Natural light first.'],
-    stills: [1, 2, 3, 4, 5].map((n) => ({
-      file: `s${String(n)}.jpg`,
-      alt: `Still number ${String(n)}`,
-    })),
-  },
   about: { heading: 'About', paragraphs: ['Delhi based.'], supportingLine: 'I also shoot stills.' },
 };
 
@@ -31,8 +23,7 @@ describe('content schema', () => {
     const c = contentSchema.parse(real);
     expect(placeholderSections(c)).toEqual([]);
   });
-  it('needs exactly five style stills and descriptive alt text', () => {
-    expect(() => contentSchema.parse({ ...real, style: { ...real.style, stills: [] } })).toThrow();
+  it('needs descriptive alt text', () => {
     expect(() => contentSchema.parse({ ...real, hero: { file: 'a.jpg', alt: 'x' } })).toThrow();
   });
   it('lists which sections are still placeholders', () => {
@@ -44,9 +35,9 @@ describe('content schema', () => {
     expect(placeholderSections(c)).toEqual(['hero', 'about']);
   });
   it('rejects placeholders only in strict mode', () => {
-    const withPlaceholder: ContentInput = { ...real, style: { ...real.style, placeholder: true } };
-    expect(loadContent(withPlaceholder, false).style.placeholder).toBe(true);
-    expect(() => loadContent(withPlaceholder, true)).toThrow(/style/);
+    const withPlaceholder: ContentInput = { ...real, about: { ...real.about, placeholder: true } };
+    expect(loadContent(withPlaceholder, false).about.placeholder).toBe(true);
+    expect(() => loadContent(withPlaceholder, true)).toThrow(/about/);
     expect(loadContent(real, true).hero.file).toBe('hero.jpg');
   });
   it('treats a hero without its video as unfinished', () => {
@@ -67,14 +58,12 @@ describe('content schema', () => {
 });
 
 describe('shipped content and media', () => {
-  it('is valid, with a real hero and the style and about text still placeholders', () => {
+  it('is valid, with a real hero and the about text still a placeholder', () => {
     const c = loadContent(contentInput, false);
-    expect(placeholderSections(c)).toEqual(['style', 'about']);
+    expect(placeholderSections(c)).toEqual(['about']);
   });
   it('refers only to image files that exist', () => {
     expect(imageFiles('hero')).toContain(contentInput.hero.file);
-    for (const still of contentInput.style.stills)
-      expect(imageFiles('style')).toContain(still.file);
     for (const p of projectInputs) expect(imageFiles('frames')).toContain(p.thumbnail.file);
   });
 });

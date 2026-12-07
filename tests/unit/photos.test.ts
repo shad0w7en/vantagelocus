@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import {
+  PHOTOS_STEP,
+  PHOTO_CATEGORIES,
+  categoriesIn,
+  loadPhotos,
+  matchingCount,
+  photosSchema,
+  shapeFor,
+  statusText,
+  stepIndex,
+  visiblePhotos,
+} from '../../src/lib/photos';
+import { photosInput } from '../../src/data/photos';
+import { imageFiles } from '../../src/data/media';
+
+const one = { file: 'travel/a.jpg', category: 'Travel', alt: 'A road through hills' } as const;
+
+describe('photo data', () => {
+  it('needs a known category, a folder path and descriptive alt text', () => {
+    expect(() => photosSchema.parse({ photos: [{ ...one, category: 'Weddings' }] })).toThrow();
+    expect(() => photosSchema.parse({ photos: [{ ...one, file: 'a.jpg' }] })).toThrow();
+    expect(() => photosSchema.parse({ photos: [{ ...one, alt: 'img' }] })).toThrow();
+    expect(photosSchema.parse({ photos: [one] }).placeholder).toBe(false);
+  });
+
+  it('refuses placeholder photos in a strict build only', () => {
+    const input = { photos: [one], placeholder: true };
+    expect(loadPhotos(input, false).placeholder).toBe(true);
+    expect(() => loadPhotos(input, true)).toThrow(/photos/);
+    expect(loadPhotos({ photos: [one] }, true).photos).toHaveLength(1);
+  });
+
+  it('lists only the categories that have photos, in button order', () => {
+    expect(categoriesIn([{ category: 'Events' }, { category: 'Travel' }])).toEqual([
+      'Travel',
+      'Events',
+    ]);
+    expect(categoriesIn([])).toEqual([]);
+    expect(PHOTO_CATEGORIES).toEqual(['Travel', 'Product', 'Events']);
+  });
+
+  it('ships with every listed file present and still marked as placeholders', () => {
+    const files = imageFiles('photos');
+    for (const p of photosInput.photos) expect(files).toContain(p.file.split('/').pop());
+    expect(loadPhotos(photosInput, false).placeholder).toBe(true);
+    expect(photosInput.photos.length).toBeGreaterThan(PHOTOS_STEP);
+  });
+});
+
+describe('photo frames', () => {
+  it('picks the nearest common shape', () => {
+    expect(shapeFor(4000, 6000)).toBe('r2x3');
+    expect(shapeFor(6000, 4000)).toBe('r3x2');
+    expect(shapeFor(1920, 1080)).toBe('r16x9');
+    expect(shapeFor(1080, 1350)).toBe('r4x5');
+    expect(shapeFor(1000, 1000)).toBe('r1x1');
+    expect(shapeFor(3000, 1000)).toBe('r2x1');
+    expect(shapeFor(3000, 4000)).toBe('r3x4');
+    expect(shapeFor(4000, 3000)).toBe('r4x3');
+  });
+  it('rejects an impossible size', () => {
+    expect(() => shapeFor(0, 100)).toThrow();
+    expect(() => shapeFor(100, Number.NaN)).toThrow();
+  });
+});
+
+describe('filter and show more', () => {
+  const cats = ['Travel', 'Product', 'Travel', 'Events', 'Travel'];
+  it('shows the first matches up to the limit', () => {
+    expect(visiblePhotos(cats, 'All', 3)).toEqual([true, true, true, false, false]);
+    expect(visiblePhotos(cats, 'Travel', 2)).toEqual([true, false, true, false, false]);
+    expect(visiblePhotos(cats, 'Events', 12)).toEqual([false, false, false, true, false]);
+  });
+  it('counts the matches', () => {
+    expect(matchingCount(cats, 'All')).toBe(5);
+    expect(matchingCount(cats, 'Travel')).toBe(3);
+    expect(matchingCount(cats, 'Weddings')).toBe(0);
+  });
+  it('describes what is shown', () => {
+    expect(statusText(12, 20, 'All')).toBe('Showing 12 of 20 photos');
+    expect(statusText(3, 3, 'Travel')).toBe('Showing 3 travel photos');
+    expect(statusText(1, 1, 'Events')).toBe('Showing 1 events photo');
+  });
+  it('steps through photos in the viewer, wrapping round', () => {
+    expect(stepIndex(0, 1, 3)).toBe(1);
+    expect(stepIndex(2, 1, 3)).toBe(0);
+    expect(stepIndex(0, -1, 3)).toBe(2);
+    expect(stepIndex(0, 1, 0)).toBe(0);
+  });
+});

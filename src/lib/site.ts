@@ -7,7 +7,7 @@
 export const SITE = {
   name: 'Vantage Locus',
   person: 'Uttam Yadav',
-  role: 'Filmmaker',
+  role: 'Photographer & Filmmaker',
   tagline: 'Your Story, Our Lens.',
   baseLine: 'Available pan-India.',
   url: 'https://vantagelocus.in',

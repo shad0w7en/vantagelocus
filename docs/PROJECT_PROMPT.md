@@ -114,7 +114,7 @@ Accessibility audit, performance budgets, SEO, security headers, error page, no-
 
 ## 6. Content and copy rules (summary; the brand SKILL.md has the full list)
 
-Single page with anchored sections: Hero, Work, Style strip, About, Contact, Footer. Tagline "Your Story, Our Lens." Base line "Based in Delhi, shooting across India." No prices, no testimonials, no studio page, no choreography, no e-commerce, no accounts, no newsletter. Photography and editing appear only as one supporting line in About.
+Single page with anchored sections: Hero, Work, Photographs (replaced the style strip, owner's choice, 7 Dec 2026), About, Contact, Footer. Tagline "Your Story, Our Lens." Base line "Based in Delhi, shooting across India." No prices, no testimonials, no studio page, no choreography, no e-commerce, no accounts, no newsletter. Photography has its own Photographs section; editing is one supporting line in About (owner's choice, 7 Dec 2026).
 
 ## 7. Working agreements
 

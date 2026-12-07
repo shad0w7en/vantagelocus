@@ -24,10 +24,11 @@ Move `ci/ci.yml` to `.github/workflows/ci.yml` once the folder is a git reposito
 
 The grid, the player, deep links (`/#work/<slug>`) and the Instagram button update on their own. Bad ids or links fail the build with a clear message.
 
-## Replace the hero, style stills and About text
+## Replace the hero, photos and About text
 
 - Hero video: in `src/data/content.ts`, set `hero.video` to `{ youtubeId: 'xxxxxxxxxxx' }`, the 11 characters after `v=` in the YouTube link. Add `start` and `end` in seconds to loop only that stretch. The video is muted, has no controls, and fades in only once it plays; the poster still shows until then, and alone for visitors who ask for reduced motion or less data.
-- Images: `src/assets/hero/` (one poster, ideally a frame from the hero video) and `src/assets/style/` (exactly five).
+- Hero image: `src/assets/hero/` (one poster, ideally a frame from the hero video).
+- Photos: put each file in `src/assets/photos/<category>/` (full-size JPGs are fine; the build makes AVIF and WebP at several sizes) and add one line per photo to `src/data/photos.ts` with its category (Travel, Product or Events), alt text and an optional caption, in the order they should appear. Delete the placeholder lines and files, and set `placeholder: false`. A new category goes in `PHOTO_CATEGORIES` in `src/lib/photos.ts`. Event photos: only with the consent of the people in them.
 - Text and file names: `src/data/content.ts`. Remove `placeholder: true` from each section when real.
 
 ## Contact details
@@ -56,4 +57,4 @@ Domain: `vantagelocus.in` is registered at Hostinger. Add the domain in Vercel (
 
 ## Still needed from you
 
-Review the drafted film titles and descriptions in `src/data/projects.ts`; an Instagram reel or post link for each film that has one; five style stills and the 'How I shoot' text; About text.
+Review the drafted film titles and descriptions in `src/data/projects.ts`; an Instagram reel or post link for each film that has one; photos for the Photographs section; About text.

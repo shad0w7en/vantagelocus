@@ -7,7 +7,7 @@ describe('structured data', () => {
   it('uses only confirmed facts', () => {
     expect(data['@type']).toBe('Person');
     expect(data['name']).toBe('Uttam Yadav');
-    expect(data['jobTitle']).toBe('Filmmaker');
+    expect(data['jobTitle']).toBe('Photographer & Filmmaker');
     expect(data).not.toHaveProperty('telephone');
     expect(data['email']).toBe('uttamyadav2403@gmail.com');
     expect(data['address']).toEqual({

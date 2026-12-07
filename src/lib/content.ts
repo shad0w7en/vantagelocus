@@ -22,16 +22,10 @@ export const contentSchema = z.object({
     video: heroVideo.optional(),
     placeholder: z.boolean().default(false),
   }),
-  style: z.object({
-    heading: z.string().min(2),
-    paragraphs: z.array(z.string().min(2)).min(1).max(3),
-    stills: z.array(image).length(5),
-    placeholder: z.boolean().default(false),
-  }),
   about: z.object({
     heading: z.string().min(2),
     paragraphs: z.array(z.string().min(2)).min(1).max(3),
-    /** One line about photography and editing as supporting skills (confirmed by the owner). */
+    /** One line about editing as a supporting skill. */
     supportingLine: z.string().min(2),
     placeholder: z.boolean().default(false),
   }),
@@ -45,7 +39,6 @@ export function placeholderSections(content: Content): string[] {
   if (content.hero.placeholder) sections.push('hero');
   // The approved design has a video hero (DESIGN_PLAN_V3), so a launch without one is incomplete.
   if (!content.hero.video) sections.push('hero video');
-  if (content.style.placeholder) sections.push('style');
   if (content.about.placeholder) sections.push('about');
   return sections;
 }

@@ -13,7 +13,7 @@ Last updated 7 Dec 2026, after the owner's second brief (primary design referenc
 A professional **filmmaker's portfolio**, not a business or e-commerce site. Visitors should be able to explore the work, watch complete videos, understand the visual style, and contact Uttam easily, with no unnecessary navigation.
 
 ## Brand facts (confirmed by the owner)
-- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Filmmaker (shown as "Filmmaker" on the site; owner's change, 7 Dec 2026). The portfolio leads with his films.
+- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Filmmaker (shown in full on the site; owner's choice, 7 Dec 2026, which reversed an earlier "Filmmaker" only). The portfolio leads with his films.
 - Tagline: **Your Story, Our Lens.** (The old logo spells it "LENSE". The site uses "Lens".)
 - Base: Delhi, India. Line to use: "Available pan-India." (owner's change, 7 Dec 2026; Delhi stays in the structured data)
 - Domain: vantagelocus.in.
@@ -43,16 +43,16 @@ No shopping cart, checkout, buy buttons or any e-commerce. No sign-up, login, ac
 
 ## Structure (single page, anchored sections; keep navigation minimal)
 Header: logo, links to Work, About and Contact, and an Instagram icon link that is always visible.
-1. **Hero:** "Uttam Yadav", "Filmmaker", the line "Available pan-India.", and a "View work" link. The background is a muted, looping YouTube video (owner's choice, 7 Dec 2026) over a poster still, which shows alone with reduced motion, Save-Data or no JavaScript.
+1. **Hero:** "Uttam Yadav", "Photographer & Filmmaker", the line "Available pan-India.", and a "View work" link. The background is a muted, looping YouTube video (owner's choice, 7 Dec 2026) over a poster still, which shows alone with reduced motion, Save-Data or no JavaScript.
 2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, using almost the full screen width, with no overlap, shown 6 at a time (2 rows of 3) in a looping slider that moves on its own every 6 seconds, with every page full (the list wraps to the first films), a pause button, and arrows, dots and swipe; one film at a time on phones (owner's choice, 7 Dec 2026). Each opens the full-video player. Order: spec ads first, then travel (owner's choice, 7 Dec 2026).
-3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. The stills sit on one aligned row. Placeholder copy until the owner supplies it.
-4. **About:** brief, from facts the owner supplies. One line mentions photography and editing as supporting skills. Do not make them separate sections.
+3. **Photographs** (owner's choice, 7 Dec 2026, replacing the style strip): category buttons (All, Travel, Product, Events), justified rows that keep each photo's shape, 12 shown then "Show more", and a viewer dialog with previous/next, arrow keys and swipe. Photos are self-hosted in `src/assets/photos/<category>/` and listed in `src/data/photos.ts`. Event photos only with the consent of the people in them; no client or event names without the owner's say-so.
+4. **About:** brief, from facts the owner supplies. One line mentions editing as a supporting skill.
 5. **Contact (dedicated section):** an enquiry form (Vercel Function `api/enquiry.ts`, emailed to the owner through Resend), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.
 6. **Footer:** logo, tagline, Instagram and YouTube links.
 
 ## Decisions to confirm with the owner (defaults shown; do not block on them)
 - The earlier plan had a Services page and a "Request a quote" form. The new brief reads as a portfolio with a simple contact section, so there is **no Services page**. Updated 7 Dec 2026: the owner removed the phone number and asked for an **enquiry form** (name, email, shoot, date, city, message; no budget or price field); enquiries go through the form, email and Instagram.
-- Photography and photo editing: the default is a one-line mention in About, not a gallery. A photo gallery can be added later.
+- Photography has its own Photographs section (owner's choice, 7 Dec 2026). Photo editing is a one-line mention in About.
 - Themes (updated 7 Dec 2026): four themes in a small header menu, Night (default), Night amber, Night mono and Day. Dark and cinematic stays the primary look.
 
 ## Content rules
@@ -71,6 +71,6 @@ Only a raster logo exists today (`assets/brand/logo-original.png`, camera line s
 
 ## Missing from the owner (use placeholders, do not block)
 - The list of video projects: title, YouTube link for the full video, Instagram post or reel link, a thumbnail or a frame, a one-line description.
-- The hero still or clip, and the stills for the style strip.
+- The hero still or clip, and the photos for the Photographs section.
 - About-page facts and the owner's own words for the style paragraph.
 - Hosting account and domain registrar details.
