@@ -15,7 +15,7 @@ Project sources come first, always:
 1. The owner's latest written words, and the rules in `CLAUDE.md`.
 2. `skills/vantage-locus-website/SKILL.md`: brand facts, structure, interactions, exclusions, content rules.
 3. `docs/PROJECT_PROMPT.md`: phases, gates, stack, quality bar, tests and budgets.
-4. `docs/DESIGN_PLAN.md`, once the owner has approved it: palette, type, layout, motion.
+4. `docs/DESIGN_PLAN_V3.md` (approved 7 Dec 2026), on top of `docs/DESIGN_PLAN.md`: palette, type, layout, motion.
 
 Outside skills follow, ranked by the GitHub stars of their source repo (counted 7 Dec 2026). When two of them conflict, the higher one wins:
 
@@ -30,7 +30,7 @@ Outside skills follow, ranked by the GitHub stars of their source repo (counted 
 - No site code until the owner approves `docs/DESIGN_PLAN.md`.
 - Never invent clients, reviews, numbers, prices, awards, project titles or contact details. Missing content is a clearly marked placeholder that fails the strict build.
 - No phone number, `tel:` link or WhatsApp link anywhere. No e-commerce, accounts, newsletter, prices, testimonials or cookie banner.
-- Dark and cinematic is the primary look. The light theme is a secondary toggle only.
+- Dark and cinematic is the primary look. Night is the default of four themes; Day is the only light one.
 - Every change keeps format, lint, type-check, unit tests with coverage, build, end-to-end, accessibility (WCAG 2.2 AA, zero serious axe findings) and Lighthouse budgets (95+ each, LCP under 2.5 s, CLS under 0.1, initial JS under 60 KB gzipped) green.
 
 ## What to take from each skill
@@ -39,9 +39,9 @@ Outside skills follow, ranked by the GitHub stars of their source repo (counted 
 
 - Ground every choice in the subject: his films of boxing, judo, food, still life, motorbikes, landscape and heritage architecture, in warm light.
 - Plan before code: 4 to 6 named hex colours, typefaces and roles, layout in prose and ASCII wireframes, principles. Then review the plan against the brief and revise anything generic.
-- Spend boldness in one place: the overlap-and-lift card with autofocus brackets. Keep everything else quiet.
+- Spend boldness in one place: the full-screen video hero. Keep everything else quiet, and never let cards overlap.
 - Avoid the generated-page tells it lists: one accented word in a headline, all-caps labels, eyebrow labels above every heading, `A · B · C` meta strings, a `→` on every link, numbered markers on content that is not a sequence, fade-up on every section.
-- The near-black-with-one-bright-accent look is on its list of defaults. Our dark palette is a deliberate, owner-approved choice; keep it specific (the dusk indigo, bone and tungsten in the design plan), not generic black.
+- The near-black-with-one-bright-accent look is on its list of defaults. Our dark palette is a deliberate, owner-approved choice; keep it specific (the teal-navy themes in `docs/DESIGN_PLAN_V3.md`), not generic black.
 
 **taste-skill** (use these parts)
 

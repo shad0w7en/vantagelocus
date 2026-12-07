@@ -49,3 +49,14 @@
 ## Design versions
 
 - 7 Dec 2026: the owner approved `docs/DESIGN_PLAN.md` as design v1. Git tag `design-v1` marks it; to go back, check out or redeploy that tag. Design v2 is worked on in branch `design/v2` and needs its own approval before it replaces v1.
+- 7 Dec 2026: the owner approved `docs/DESIGN_PLAN_V3.md` (design v3). Built on branch `design/v3`. Design v2 is commit `f931576`.
+
+## 7 Dec 2026, design v3
+
+- **Closer to the reference, by the owner's choice:** palette and fonts now match reilinjoey.com (measured in a browser: Cormorant Garamond, Poppins, `#0E232D`). The brand skill and project prompt were updated, since they had said not to copy colours or fonts. Its wording, logos and media are still never used.
+- **No overlap:** the pop-out-and-overlap hover is gone; the grid has equal, aligned frames. Tests check size, alignment, column count and no overlap at four widths.
+- **Four themes** through a native `popover` menu (no library; Escape and click-outside come from the browser). Choices saved by v1/v2 (`dark`, `light`) map to Night and Day. The menu is hidden without JavaScript, because a choice could not be applied.
+- **Hero video from YouTube** (owner's choice over a self-hosted clip). Loaded after the `load` event and an idle callback, so the poster is the LCP element; it fades in only after the embed reports "playing" through YouTube's postMessage events, and pauses while off screen. No video with reduced motion or Save-Data. No CSP change was needed: `frame-src` already allows `youtube-nocookie.com`.
+- **QR code** is drawn in `currentColor` on a transparent tile: white on the dark themes, dark on Day. A unit test decodes both polarities (jsQR's `onlyInvert` mode is broken, so the test checks that the plain pass fails and `attemptBoth` succeeds).
+- **Logo** redrawn from the visiting card: Cormorant Garamond wordmark, thin rule, Poppins role line, converted to outlines with opentype.js (a one-off script, not a project dependency). Share image and favicon regenerated.
+- **Fonts:** `@fontsource/cormorant-garamond` and `@fontsource/poppins` replace Newsreader and Public Sans. Latin subsets only.

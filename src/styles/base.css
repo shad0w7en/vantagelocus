@@ -24,6 +24,12 @@ body {
   margin: 0;
   min-height: 100vh;
   font-size: var(--step-body);
+  font-weight: 300;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 body.scroll-lock {
@@ -34,7 +40,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.1;
   margin: 0;
 }
@@ -49,7 +55,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--focus);
 }
 
 img,
@@ -59,7 +65,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -69,7 +75,7 @@ svg {
   top: -4rem;
   padding: 0.75rem 1rem;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   z-index: 100;
 }
 
@@ -99,6 +105,8 @@ svg {
 
 .section-title {
   font-size: var(--step-title);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
@@ -107,27 +115,32 @@ svg {
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0.5rem 1.4rem;
-  font: 600 1rem/1 var(--font-body);
+  padding: 0.5rem 1.6rem;
+  font: 400 var(--step-small) / 1 var(--font-body);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   text-decoration: none;
-  border: 2px solid var(--accent);
+  border: 1px solid var(--accent);
   background: var(--accent);
-  color: var(--bg);
-  border-radius: 2px;
+  color: var(--on-accent);
+  border-radius: 0;
+  cursor: pointer;
 }
 
 .button:hover {
-  color: var(--bg);
-  filter: brightness(1.08);
+  color: var(--on-accent);
+  filter: brightness(1.12);
 }
 
 .button.secondary {
   background: transparent;
+  border-color: var(--muted);
   color: var(--text);
 }
 
 .button.secondary:hover {
-  color: var(--accent);
+  border-color: var(--text);
+  color: var(--text);
   filter: none;
 }
 

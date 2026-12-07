@@ -1,11 +1,14 @@
 ---
-import '@fontsource-variable/newsreader/wght.css';
-import '@fontsource-variable/newsreader/wght-italic.css';
-import '@fontsource-variable/public-sans/wght.css';
+// Latin subsets only, self-hosted: Cormorant Garamond for display, Poppins for everything else.
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/poppins/latin-300.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
-import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+import cormorantLatin from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import poppinsLatin from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import { SITE } from '../lib/site';
 import { jsonLdScript, personJsonLd } from '../lib/jsonld';
 
@@ -20,20 +23,20 @@ const ogImage = new URL('/og-image.png', SITE.url).href;
 ---
 
 <!doctype html>
-<html lang={SITE.locale} data-theme="dark">
+<html lang={SITE.locale} data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#14131f" />
+    <meta name="theme-color" content="#0e232d" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline src="/init.js"></script>
-    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cormorantLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={poppinsLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

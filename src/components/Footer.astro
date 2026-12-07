@@ -1,6 +1,8 @@
 ---
-import logoSvg from '../assets/brand/logo-notagline.svg?raw';
+import wordmarkSvg from '../assets/brand/logo-wordmark.svg?raw';
 import { SITE } from '../lib/site';
+import { mailtoHref } from '../lib/urls';
+import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -8,76 +10,127 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="inner">
     <div class="brand">
-      <div class="logo" role="img" aria-label={SITE.name} set:html={logoSvg} />
+      <div class="logo" role="img" aria-label={SITE.name} set:html={wordmarkSvg} />
+      <p class="role">Photographer &amp; Cinematographer</p>
       <p class="tagline">{SITE.tagline}</p>
     </div>
-    <ul class="links">
-      <li>
-        <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
-          Instagram<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </li>
-      <li>
-        <a href={SITE.youtube.url} target="_blank" rel="noopener noreferrer">
-          YouTube<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </li>
-    </ul>
-    <p class="copy">
-      &copy; {year} {SITE.name}
-    </p>
+    <nav class="cols" aria-label="Contact and links">
+      <div class="col">
+        <h2 class="col-title">Contact</h2>
+        <ul>
+          <li>
+            <a class="link" href={mailtoHref(SITE.email)}>
+              <Icon name="mail" size={16} />
+              {SITE.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2 class="col-title">Links</h2>
+        <ul>
+          <li>
+            <a class="link" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="instagram" size={16} />
+              Instagram<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="link" href={SITE.youtube.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="youtube" size={16} />
+              YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
   </div>
+  <p class="copy">
+    &copy; {year} {SITE.name}
+  </p>
 </footer>
 
 <style>
   .footer {
+    background: var(--deep);
     border-top: 1px solid var(--rule);
   }
   .inner {
     max-width: var(--max);
     margin-inline: auto;
-    padding: 3rem var(--gutter);
+    padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter);
     display: grid;
-    gap: 2rem;
+    gap: 2.5rem;
   }
+  /* At footer size the lockup's role line would be too small to read, so it is set as text. */
   .logo {
-    width: min(18rem, 70vw);
+    height: 1.25rem;
     color: var(--text);
   }
   .logo :global(svg) {
-    width: 100%;
-    height: auto;
+    height: 100%;
+    width: auto;
+  }
+  .role {
+    margin-top: 0.6rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .tagline {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 300;
-    font-size: 1.25rem;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    color: var(--muted);
   }
-  .links {
+  .cols {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 2rem clamp(2.5rem, 6vw, 5rem);
+  }
+  .col-title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--step-label);
+    font-weight: 400;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .links a {
+  /* One style for every footer link: same size, colour and icon spacing, underline only on hover. */
+  .link {
     display: inline-flex;
     align-items: center;
+    gap: 0.6rem;
     min-height: 2.75rem;
+    font-size: var(--step-small);
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .link:hover {
+    color: var(--focus);
+    text-decoration: underline;
   }
   .copy {
+    padding: 1.25rem var(--gutter);
+    border-top: 1px solid var(--rule);
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: var(--step-label);
+    text-align: center;
   }
   @media (min-width: 56rem) {
     .inner {
       grid-template-columns: 1fr auto;
-      align-items: end;
-    }
-    .copy {
-      grid-column: 1 / -1;
+      align-items: start;
     }
   }
 </style>

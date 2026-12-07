@@ -8,7 +8,7 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<section class="section" id="work" aria-labelledby="work-title">
+<section class="work" id="work" aria-labelledby="work-title">
   <h2 class="section-title" id="work-title">
     Work
   </h2>
@@ -20,21 +20,36 @@ const { projects } = Astro.props;
 </section>
 
 <style>
+  /* The grid uses almost the whole width: a thin edge, no maximum width. */
+  .work {
+    padding: var(--space-l) var(--edge);
+  }
+  .section-title {
+    text-align: center;
+  }
+  /* Equal 16:9 frames on aligned rows: 1 column on phones, 2 on tablets, 3 on laptops, 4 on very wide screens. */
   .grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    column-gap: clamp(0.75rem, 1vw, 1rem);
+    row-gap: clamp(1.75rem, 3vw, 2.5rem);
   }
-  /* Desktop: three aligned columns with a narrow gap. The lift on hover or focus covers the gap and overlaps the neighbours. */
-  @media (min-width: 56rem) {
+  @media (min-width: 40rem) {
     .grid {
-      grid-template-columns: repeat(3, 1fr);
-      column-gap: 0.5rem;
-      row-gap: 3rem;
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 68.75rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 137.5rem) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

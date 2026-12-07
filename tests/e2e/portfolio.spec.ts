@@ -14,50 +14,72 @@ test.describe('work grid', () => {
     }
   });
 
-  test('desktop: hovering lifts a card above its neighbours', async ({ page }, info) => {
+  const layouts = [
+    { width: 360, height: 780, columns: 1 },
+    { width: 768, height: 1024, columns: 2 },
+    { width: 1440, height: 900, columns: 3 },
+    { width: 2560, height: 1440, columns: 4 },
+  ];
+  for (const { width, height, columns } of layouts) {
+    test(`at ${String(width)} px: ${String(columns)} column(s) of equal, aligned frames that never overlap`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'desktop', 'viewport is set explicitly; run once');
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const boxes = await page
+        .locator('.card .frame')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
+      const first = boxes[0];
+      if (!first) throw new Error('no frames');
+      // Equal size, 16:9.
+      for (const b of boxes) {
+        expect(b.width).toBeCloseTo(first.width, 0);
+        expect(b.height).toBeCloseTo(first.height, 0);
+      }
+      expect(first.width / first.height).toBeCloseTo(16 / 9, 1);
+      // Column count and aligned rows.
+      expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(columns);
+      for (let i = 0; i < boxes.length; i += columns) {
+        const row = boxes.slice(i, i + columns);
+        for (const b of row) expect(b.top).toBeCloseTo(row[0]?.top ?? 0, 0);
+      }
+      // No two frames overlap.
+      for (const [i, a] of boxes.entries()) {
+        for (const b of boxes.slice(i + 1)) {
+          const apart =
+            a.right <= b.left + 0.5 ||
+            b.right <= a.left + 0.5 ||
+            a.bottom <= b.top + 0.5 ||
+            b.bottom <= a.top + 0.5;
+          expect(apart).toBe(true);
+        }
+      }
+      // Almost the full width: the outer frames sit within 24 px of the window edges.
+      const right = Math.max(...boxes.map((b) => b.right));
+      expect(first.left).toBeLessThanOrEqual(25);
+      expect(width - right).toBeLessThanOrEqual(25);
+    });
+  }
+
+  test('hover and focus change the picture, not the size or position of the card', async ({
+    page,
+  }, info) => {
     test.skip(info.project.name !== 'desktop', 'hover is a desktop behaviour');
     await page.goto('/');
     const card = cards(page).nth(1);
     await card.scrollIntoViewIfNeeded();
     const before = await card.boundingBox();
     await card.hover();
-    await page.waitForTimeout(400);
-    const after = await card.boundingBox();
-    expect(after && before && after.width > before.width).toBe(true);
-    expect(after && before && after.y < before.y).toBe(true);
-    const z = await card.evaluate((el) => Number(getComputedStyle(el.parentElement ?? el).zIndex));
-    expect(z).toBeGreaterThan(0);
-  });
-
-  test('desktop: keyboard focus gives the same lift', async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'desktop layout');
-    await page.goto('/');
-    const card = cards(page).nth(2);
-    const before = await card.boundingBox();
-    await card.focus();
-    await page.waitForTimeout(400);
-    const after = await card.boundingBox();
-    expect(after && before && after.width > before.width).toBe(true);
-  });
-
-  test('mobile: cards stack in one column without overlap', async ({ page }, info) => {
-    test.skip(info.project.name !== 'mobile', 'mobile layout');
-    await page.goto('/');
-    const a = await cards(page).nth(0).boundingBox();
-    const b = await cards(page).nth(1).boundingBox();
-    expect(a && b && b.y >= a.y + a.height).toBe(true);
-  });
-
-  test('reduced motion removes the lift', async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'hover');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    const card = cards(page).nth(1);
-    const before = await card.boundingBox();
-    await card.hover();
     await page.waitForTimeout(300);
-    const after = await card.boundingBox();
-    expect(after?.width).toBeCloseTo(before?.width ?? 0, 0);
+    expect(await card.boundingBox()).toEqual(before);
+    await expect(card.locator('.play')).toHaveCSS('opacity', '1');
+    await cards(page).nth(2).focus();
+    await page.waitForTimeout(300);
+    const z = await cards(page)
+      .nth(2)
+      .evaluate((el) => getComputedStyle(el.parentElement ?? el).zIndex);
+    expect(z).toBe('auto');
   });
 });
 
@@ -166,11 +188,19 @@ test.describe('contact', () => {
     expect(await valid()).toBe(true);
   });
 
-  test('shows an Instagram QR code with a text alternative', async ({ page }) => {
+  test('shows an Instagram QR code in the text colour, with no tile behind it', async ({
+    page,
+  }) => {
     await page.goto('/');
     const qr = page.locator('#contact .qr svg');
     await expect(qr).toBeVisible();
     await expect(qr).toHaveAttribute('role', 'img');
+    await expect(qr.locator('rect')).toHaveCount(0);
+    await expect(qr.locator('path')).toHaveCSS('fill', 'rgb(255, 255, 255)');
+    await page.evaluate(() => {
+      document.documentElement.dataset['theme'] = 'day';
+    });
+    await expect(qr.locator('path')).toHaveCSS('fill', 'rgb(19, 37, 46)');
     await expect(page.locator('#contact figcaption')).toContainText('@vantage_locus');
   });
 
@@ -184,18 +214,89 @@ test.describe('contact', () => {
 });
 
 test.describe('theme', () => {
-  test('is dark by default, toggles to light and remembers the choice', async ({ page }) => {
+  test('is Night by default, offers four themes and remembers the choice', async ({ page }) => {
     await page.goto('/');
     const html = page.locator('html');
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    const toggle = page.locator('#theme-toggle');
-    await toggle.click();
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(html).toHaveAttribute('data-theme', 'night');
+    const button = page.getByRole('button', { name: 'Colour theme' });
+    await button.click();
+    const menu = page.locator('#theme-menu');
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('button')).toHaveText([
+      'Night',
+      'Night amber',
+      'Night mono',
+      'Day',
+    ]);
+    await expect(menu.getByRole('button', { name: 'Night', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await menu.getByRole('button', { name: 'Day' }).click();
+    await expect(html).toHaveAttribute('data-theme', 'day');
+    await expect(menu).toBeHidden();
+    await expect(button).toBeFocused();
     await page.reload();
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    await page.locator('#theme-toggle').click();
-    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(html).toHaveAttribute('data-theme', 'day');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f3efe8');
+  });
+
+  test('works from the keyboard and closes on Escape', async ({ page }) => {
+    await page.goto('/');
+    const button = page.getByRole('button', { name: 'Colour theme' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    const night = page.locator('#theme-menu').getByRole('button', { name: 'Night', exact: true });
+    await expect(night).toBeFocused();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'amber');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#theme-menu')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#theme-menu')).toBeHidden();
+  });
+
+  test('maps a choice saved by the old two-theme site', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('vl-theme', 'light');
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');
+  });
+});
+
+test.describe('hero', () => {
+  test('shows the name, one line and one action over the poster', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.locator('#top');
+    await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Uttam Yadav');
+    await expect(hero.locator('img').first()).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'View work' })).toHaveAttribute('href', '#work');
+  });
+
+  test('loads the background video only after the page, and only when one is set', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const id = await page.locator('#top').getAttribute('data-video-id');
+    const frame = page.locator('#top iframe');
+    if (!id) {
+      await page.waitForTimeout(1500);
+      await expect(frame).toHaveCount(0);
+      return;
+    }
+    await expect(frame).toHaveCount(1, { timeout: 10_000 });
+    expect(await frame.getAttribute('src')).toContain(`youtube-nocookie.com/embed/${id}`);
+    await expect(frame).toHaveAttribute('tabindex', '-1');
+  });
+
+  test('never loads the video for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('#top iframe')).toHaveCount(0);
   });
 });
 
@@ -209,6 +310,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
     expect(await page.locator('noscript').count()).toBeGreaterThan(0);
     await expect(page.locator('#contact .qr svg')).toBeVisible();
+    await expect(page.locator('#theme')).toBeHidden();
   });
 });
 
@@ -237,7 +339,7 @@ test('404 page links back home', async ({ page }) => {
   await expect(page.getByRole('link', { name: /home|back/i }).first()).toBeVisible();
 });
 
-for (const theme of ['dark', 'light'] as const) {
+for (const theme of ['night', 'day'] as const) {
   test(`dialog open is accessible in ${theme}`, async ({ page }) => {
     const { default: AxeBuilder } = await import('@axe-core/playwright');
     await page.goto('/');

@@ -30,10 +30,10 @@ The owner likes its dark cinematic theme, minimal typography, basic fonts, profe
 - A "What I'm working on" section: three portrait cards that **overlap each other**. The middle one sits raised and larger. Hovering a card lifts it above its neighbours with a soft shadow. The text inside is small and centred, with a dark-red button.
 - Serif display headings with a plain sans-serif for menu and body.
 
-**Take:** the dark cinematic mood, the restrained typography and the overlap-and-lift hover effect. **Do not copy:** its layout details, exact colours, fonts, wording, store, agency link, cookie banner or any of its content. The result must look like Vantage Locus, not like a re-skin of that site. Choose a palette, type pairing and composition that are the owner's own.
+**Take (updated 7 Dec 2026, design v3, owner's decision):** match its look closely: its teal-navy palette, its fonts (Cormorant Garamond and Poppins, both open-licensed and self-hosted), its full-width 16:9 work grid and its video hero. **Do not copy:** its wording, store, agency link, cookie banner, newsletter, logos or any of its content or media. Vantage Locus keeps its own logo (from the visiting card), copy and films. The exact values are in `docs/DESIGN_PLAN_V3.md`.
 
 ## Required interaction (the owner's words, summarised)
-- Project cards **pop out and overlap neighbouring content** on hover, like the reference. Keep it subtle: lift, slight scale, shadow, raised z-index. Keyboard focus triggers the same effect. On touch devices there is no hover, so a tap opens the player. Respect `prefers-reduced-motion` by dropping the scale and movement and keeping a clear outline.
+- Project cards sit in a clean, aligned grid of equal 16:9 frames and **never overlap** (owner's decision, 7 Dec 2026, replacing the earlier pop-out-and-overlap effect). Hover or keyboard focus brightens the frame and shows a play mark; the card does not move or grow. On touch devices the play mark is always shown and a tap opens the player.
 - **Every video project plays the complete video directly on the site** (not just a short preview). Clicking or pressing Enter on a thumbnail opens an accessible player dialog with the full video. The embed loads only on click. Hover may show a title and a play icon; it does not need to play a clip.
 - **Every project links to its Instagram post or reel** where one exists ("View on Instagram"). Projects without an Instagram post simply omit the link.
 - Keep the design minimal and professional. No decorative animation, no clutter, no autoplaying audio.
@@ -43,9 +43,9 @@ No shopping cart, checkout, buy buttons or any e-commerce. No sign-up, login, ac
 
 ## Structure (single page, anchored sections; keep navigation minimal)
 Header: logo, links to Work, About and Contact, and an Instagram icon link that is always visible.
-1. **Hero:** "Uttam Yadav", "Cinematographer", the line "Based in Delhi, shooting across India.", and a "View work" button. The background is the strongest still or a short muted looping clip with a poster image.
-2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, with the overlap-and-lift hover. Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
-3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. This is where the overlapping-cards effect can also be used. Placeholder copy until the owner supplies it.
+1. **Hero:** "Uttam Yadav", "Cinematographer", the line "Based in Delhi, shooting across India.", and a "View work" link. The background is a muted, looping YouTube video (owner's choice, 7 Dec 2026) over a poster still, which shows alone with reduced motion, Save-Data or no JavaScript.
+2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, using almost the full screen width, with no overlap. Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
+3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. The stills sit on one aligned row. Placeholder copy until the owner supplies it.
 4. **About:** brief, from facts the owner supplies. One line mentions photography and editing as supporting skills. Do not make them separate sections.
 5. **Contact (dedicated section):** an enquiry form (Vercel Function `api/enquiry.ts`, emailed to the owner through Resend), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.
 6. **Footer:** logo, tagline, Instagram and YouTube links.
@@ -53,7 +53,7 @@ Header: logo, links to Work, About and Contact, and an Instagram icon link that 
 ## Decisions to confirm with the owner (defaults shown; do not block on them)
 - The earlier plan had a Services page and a "Request a quote" form. The new brief reads as a portfolio with a simple contact section, so there is **no Services page**. Updated 7 Dec 2026: the owner removed the phone number and asked for an **enquiry form** (name, email, shoot, date, city, message; no budget or price field); enquiries go through the form, email and Instagram.
 - Photography and photo editing: the default is a one-line mention in About, not a gallery. A photo gallery can be added later.
-- Themes: the design is dark and cinematic by default. The earlier request for a light theme is kept as a secondary toggle unless the owner drops it. Confirm.
+- Themes (updated 7 Dec 2026): four themes in a small header menu, Night (default), Night amber, Night mono and Day. Dark and cinematic stays the primary look.
 
 ## Content rules
 - Never invent clients, reviews, numbers, awards, years of experience, project titles or contact details.

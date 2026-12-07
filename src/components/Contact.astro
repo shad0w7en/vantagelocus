@@ -3,10 +3,11 @@ import { SITE } from '../lib/site';
 import { mailtoHref } from '../lib/urls';
 import { qrSvg } from '../lib/qr';
 import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
 
+// Drawn in the text colour on a transparent tile: light modules on the dark themes, dark on Day.
 const qr = qrSvg(SITE.instagram.url, {
-  dark: '#14131f',
-  light: '#f3efe8',
+  fg: 'currentColor',
   label: `QR code that opens ${SITE.name} on Instagram`,
 });
 ---
@@ -19,24 +20,24 @@ const qr = qrSvg(SITE.instagram.url, {
   <div class="grid">
     <EnquiryForm />
     <div class="direct">
-      <p class="email">
-        <a href={mailtoHref(SITE.email)}>{SITE.email}</a>
-      </p>
-      <div class="actions">
-        <a
-          class="button secondary"
-          href={SITE.instagram.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Instagram<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </div>
+      <ul class="channels">
+        <li>
+          <a class="channel" href={mailtoHref(SITE.email)}>
+            <Icon name="mail" />
+            {SITE.email}
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
+            <Icon name="instagram" />@{SITE.instagram.handle}
+            <span class="visually-hidden"> on Instagram (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
       <figure class="qr">
         <div class="tile" set:html={qr} />
         <figcaption>Scan to open @{SITE.instagram.handle} on Instagram</figcaption>
       </figure>
-      <p class="base">{SITE.baseLine}</p>
     </div>
   </div>
 </section>
@@ -54,39 +55,44 @@ const qr = qrSvg(SITE.instagram.url, {
   }
   .direct {
     display: grid;
-    gap: 1rem;
+    gap: 1.75rem;
     justify-items: start;
   }
-  .email {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
-    line-height: 1.2;
+  .channels {
+    display: grid;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-size: var(--step-small);
+    color: var(--text);
+    text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .email a {
-    text-decoration: none;
-  }
-  .email a:hover {
-    text-decoration: underline;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .base {
+  .channel :global(.icon) {
     color: var(--muted);
   }
+  .channel:hover {
+    color: var(--focus);
+    text-decoration: underline;
+  }
   .qr {
-    margin: 0.75rem 0 0;
+    margin: 0;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.5rem;
     justify-items: start;
   }
+  /* The SVG's own four-module quiet zone is the margin a scanner needs; no tile behind it. */
   .tile {
-    width: min(12rem, 60vw);
-    border-radius: 2px;
-    overflow: hidden;
+    width: min(10.5rem, 50vw);
+    margin-left: -0.6rem;
+    color: var(--text);
   }
   .tile :global(svg) {
     width: 100%;
@@ -94,13 +100,15 @@ const qr = qrSvg(SITE.instagram.url, {
   }
   figcaption {
     color: var(--muted);
-    font-size: 0.875rem;
-    max-width: 18rem;
+    font-size: var(--step-label);
   }
   @media (min-width: 56rem) {
     .grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
       gap: 5rem;
+    }
+    .direct {
+      padding-top: 2.6rem;
     }
   }
 </style>

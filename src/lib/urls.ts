@@ -22,6 +22,40 @@ export function youtubeEmbedUrl(id: string, opts: { autoplay?: boolean } = {}): 
   return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${autoplay}`;
 }
 
+export interface BackgroundVideo {
+  youtubeId: string;
+  /** Seconds into the video where the loop starts and ends. */
+  start?: number | undefined;
+  end?: number | undefined;
+}
+
+/**
+ * A muted, looping, control-free embed for the hero background. `enablejsapi` and `origin` let the page
+ * hear when playback starts, so the poster stays until the video is really playing.
+ */
+export function youtubeBackgroundUrl(video: BackgroundVideo, origin: string): string {
+  const { youtubeId: id, start, end } = video;
+  assert(isValidYoutubeId(id), `Invalid YouTube id: ${id}`);
+  const params = new URLSearchParams({
+    autoplay: '1',
+    mute: '1',
+    loop: '1',
+    playlist: id,
+    controls: '0',
+    disablekb: '1',
+    playsinline: '1',
+    rel: '0',
+    modestbranding: '1',
+    iv_load_policy: '3',
+    fs: '0',
+    enablejsapi: '1',
+    origin,
+  });
+  if (start !== undefined) params.set('start', String(Math.floor(start)));
+  if (end !== undefined) params.set('end', String(Math.floor(end)));
+  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+}
+
 export function youtubeWatchUrl(id: string): string {
   assert(isValidYoutubeId(id), `Invalid YouTube id: ${id}`);
   return `https://www.youtube.com/watch?v=${id}`;

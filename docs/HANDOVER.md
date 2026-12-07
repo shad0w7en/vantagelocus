@@ -26,7 +26,8 @@ The grid, the player, deep links (`/#work/<slug>`) and the Instagram button upda
 
 ## Replace the hero, style stills and About text
 
-- Images: `src/assets/hero/` (one) and `src/assets/style/` (exactly five).
+- Hero video: in `src/data/content.ts`, set `hero.video` to `{ youtubeId: 'xxxxxxxxxxx' }`, the 11 characters after `v=` in the YouTube link. Add `start` and `end` in seconds to loop only that stretch. The video is muted, has no controls, and fades in only once it plays; the poster still shows until then, and alone for visitors who ask for reduced motion or less data.
+- Images: `src/assets/hero/` (one poster, ideally a frame from the hero video) and `src/assets/style/` (exactly five).
 - Text and file names: `src/data/content.ts`. Remove `placeholder: true` from each section when real.
 
 ## Contact details
@@ -47,7 +48,7 @@ Domain: `vantagelocus.in` is registered at Hostinger. Add the domain in Vercel (
 
 ## Good to know
 
-- Dark is the default theme regardless of the visitor's device setting; the toggle remembers the choice on that device.
+- Night is the default theme regardless of the visitor's device setting. The theme menu (header, right) offers Night, Night amber, Night mono and Day, and remembers the choice on that device.
 - No cookies, trackers, or analytics. The YouTube player loads only after a visitor clicks a film, from the privacy-friendly youtube-nocookie domain.
 - Structured data lists the person only. Per-film video data is left out because it needs upload dates.
 - Browser scripts (player, theme, header) are tested in the browser suite rather than counted in unit coverage.

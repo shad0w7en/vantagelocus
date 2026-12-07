@@ -1,0 +1,135 @@
+---
+import Icon from './Icon.astro';
+import { THEMES, THEME_LABELS } from '../lib/theme';
+---
+
+<!-- Hidden until the script runs: without JavaScript a choice could not be applied. -->
+<div class="theme" id="theme" hidden>
+  <button
+    type="button"
+    class="theme-button"
+    id="theme-button"
+    popovertarget="theme-menu"
+    aria-label="Colour theme"
+  >
+    <Icon name="palette" size={20} />
+  </button>
+  <div class="theme-menu" id="theme-menu" popover role="group" aria-labelledby="theme-menu-title">
+    <p class="menu-title" id="theme-menu-title">
+      Theme
+    </p>
+    <ul>
+      {THEMES.map((theme) => (
+        <li>
+          <button type="button" class="choice" data-theme-choice={theme} aria-pressed="false">
+            <span class:list={['swatch', theme]} aria-hidden="true" />
+            {THEME_LABELS[theme]}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .theme[hidden] {
+    display: none;
+  }
+  .theme-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .theme-button:hover {
+    color: var(--focus);
+  }
+  /* The popover sits in the top layer; it is placed under the header's right edge. */
+  .theme-menu {
+    position: fixed;
+    inset: calc(var(--header-h) - 0.25rem) var(--gutter) auto auto;
+    margin: 0;
+    padding: 0.75rem;
+    min-width: 12rem;
+    color: var(--text);
+    background: var(--deep);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.6);
+  }
+  .menu-title {
+    padding: 0 0.5rem 0.25rem;
+    color: var(--muted);
+    font-size: var(--step-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    font: 400 var(--step-small) / 1 var(--font-body);
+    color: var(--text);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .choice:hover {
+    background: var(--surface);
+  }
+  .choice[aria-pressed='true'] {
+    font-weight: 600;
+  }
+  .choice[aria-pressed='true']::after {
+    content: '';
+    margin-left: auto;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  /* Each swatch shows that theme's page colour with its button colour in the lower half. */
+  .swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    background: linear-gradient(to bottom, var(--sw-bg) 50%, var(--sw-accent) 50%);
+  }
+  .swatch.night {
+    --sw-bg: #0e232d;
+    --sw-accent: #8e1b10;
+  }
+  .swatch.amber {
+    --sw-bg: #0e232d;
+    --sw-accent: #e3a33b;
+  }
+  .swatch.mono {
+    --sw-bg: #0e232d;
+    --sw-accent: #ffffff;
+  }
+  .swatch.day {
+    --sw-bg: #f3efe8;
+    --sw-accent: #0e4a5c;
+  }
+</style>
+
+<script>
+  import '../scripts/theme-menu';
+</script>

@@ -1,33 +1,79 @@
-/* Design tokens from docs/DESIGN_PLAN.md. Contrast is verified by tests/unit/tokens.test.ts. */
-:root {
+/* Design tokens from docs/DESIGN_PLAN_V3.md. Four themes; contrast is verified by tests/unit/tokens.test.ts.
+   --accent fills the main button; --on-accent is its text. --focus is for focus rings and link hover,
+   so it must stand out against the page even when the accent does not (Night's dark red). */
+:root,
+:root[data-theme='night'] {
   color-scheme: dark;
-  --bg: #14131f;
-  --surface: #1f1d2e;
-  --text: #ece6da;
-  --muted: #a8a4b8;
+  --bg: #0e232d;
+  --surface: #0b1d25;
+  --deep: #071319;
+  --text: #ffffff;
+  --muted: #a0a09f;
+  --accent: #8e1b10;
+  --on-accent: #ffffff;
+  --focus: #ffffff;
+  --rule: #1e3a47;
+}
+
+:root[data-theme='amber'] {
+  color-scheme: dark;
+  --bg: #0e232d;
+  --surface: #0b1d25;
+  --deep: #071319;
+  --text: #ffffff;
+  --muted: #a0a09f;
   --accent: #e3a33b;
-  --rule: #3a3750;
+  --on-accent: #0e232d;
+  --focus: #e3a33b;
+  --rule: #1e3a47;
+}
 
-  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --font-body: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+:root[data-theme='mono'] {
+  color-scheme: dark;
+  --bg: #0e232d;
+  --surface: #0b1d25;
+  --deep: #071319;
+  --text: #ffffff;
+  --muted: #a0a09f;
+  --accent: #ffffff;
+  --on-accent: #0e232d;
+  --focus: #ffffff;
+  --rule: #1e3a47;
+}
 
-  --step-name: clamp(2.75rem, 1.5rem + 5.6vw, 6rem);
-  --step-title: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
-  --step-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+:root[data-theme='day'] {
+  color-scheme: light;
+  --bg: #f3efe8;
+  --surface: #ffffff;
+  --deep: #e9e4da;
+  --text: #13252e;
+  --muted: #55626a;
+  --accent: #0e4a5c;
+  --on-accent: #ffffff;
+  --focus: #0e4a5c;
+  --rule: #d6d0c4;
+}
+
+/* Theme-independent tokens. */
+:root {
+  --font-display: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step-name: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --step-title: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --step-body: 1rem;
+  --step-small: 0.875rem;
+  --step-label: 0.8125rem;
+  --tracking-label: 0.08em;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* The work grid runs almost edge to edge. */
+  --edge: clamp(0.75rem, 1.5vw, 1.5rem);
   --space-l: clamp(3rem, 6vw, 5rem);
   --space-m: clamp(2rem, 4vw, 3rem);
   --max: 90rem;
   --header-h: 4rem;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f3efe8;
-  --surface: #ffffff;
-  --text: #1a1826;
-  --muted: #5a576e;
-  --accent: #8a5200;
-  --rule: #d6d0c4;
+  /* The hero sits on video in every theme, so its words and scrim do not follow the theme. */
+  --on-video: #ffffff;
+  --video-scrim: rgb(7 19 25 / 0.55);
 }

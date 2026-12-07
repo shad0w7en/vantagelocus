@@ -7,7 +7,11 @@ import type { ContentInput } from '../lib/content';
  */
 export const contentInput: ContentInput = {
   hero: {
+    // The poster: a still from the hero video. It shows first, and alone for reduced motion or Save-Data.
     file: 'hero-placeholder.svg',
+    // Add the hero video here. youtubeId is the 11 characters after `v=` in the YouTube link;
+    // start and end (seconds) are optional and loop just that stretch:
+    // video: { youtubeId: 'xxxxxxxxxxx', start: 12, end: 40 },
     alt: 'Placeholder hero image in dark indigo with a warm glow',
     placeholder: true,
   },

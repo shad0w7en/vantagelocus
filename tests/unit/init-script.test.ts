@@ -34,7 +34,7 @@ function run(opts: { saved?: string | null; seenIntro?: boolean; storageThrows?:
 }
 
 describe('public/init.js', () => {
-  it.each([null, 'dark', 'light', 'junk'])(
+  it.each([null, 'night', 'amber', 'mono', 'day', 'dark', 'light', 'junk', 'constructor'])(
     'chooses the same theme as resolveTheme for %s',
     (saved) => {
       expect(run({ saved }).attrs['data-theme']).toBe(resolveTheme(saved));
@@ -50,7 +50,7 @@ describe('public/init.js', () => {
   });
   it('still sets the default theme when storage is blocked', () => {
     const { attrs } = run({ storageThrows: true });
-    expect(attrs['data-theme']).toBe('dark');
+    expect(attrs['data-theme']).toBe('night');
     expect('data-intro' in attrs).toBe(false);
   });
 });

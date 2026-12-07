@@ -21,8 +21,8 @@ If any instruction here conflicts with the brand SKILL.md on brand, content, str
 
 ## 2. What the owner asked for (acceptance criteria)
 
-1. Primary design reference: reilinjoey.com. Take its dark cinematic mood, minimal typography with basic fonts, restrained professional palette and clean layout. The result must be unique to Vantage Locus: no copied layout details, colours, fonts, wording or assets.
-2. A **"pop-out and overlap" hover effect** like the reference's "What I'm working on" cards: a hovered card lifts above its neighbours, overlaps them and casts a soft shadow. Use it on the project cards and, if it fits, on a style strip. Subtle, never flashy.
+1. Primary design reference: reilinjoey.com. Updated 7 Dec 2026 (design v3): match its palette, fonts, grid proportions and video hero closely. Its wording, content, logos and media are never copied.
+2. A clean, aligned work grid of equal 16:9 frames using almost the full width, with **no overlap** (updated 7 Dec 2026; this replaces the earlier pop-out-and-overlap effect). Hover and focus are subtle and never move a card.
 3. **Cinematography and videography work in one place**, in a well-organised thumbnail grid.
 4. **Every video project plays its complete video on the site** from a click or Enter on its thumbnail. Not a short preview.
 5. **Every project links to its Instagram post or reel** where one exists.
@@ -47,7 +47,7 @@ Write `docs/DESIGN_PLAN.md` following the `frontend-design` process:
 
 - Palette: 4 to 6 named hex values for the dark theme (primary) and, if kept, a light set. Not the old logo's sage and brown, and not a copy of the reference's teal.
 - Type: typefaces and roles, with a type scale. Basic, restrained, self-hosted.
-- Layout: a concept for each section with ASCII wireframes at mobile and desktop, including how the overlap-and-lift effect works in the grid and what happens on touch devices.
+- Layout: a concept for each section with ASCII wireframes at mobile and desktop, including how hover and focus work in the grid and what happens on touch devices.
 - Player: the lightbox design, controls, close behaviour, how Instagram links sit beside it.
 - Motion: the one deliberate moment, plus the hover effect, and the reduced-motion version.
 - Contact section layout with the QR code.
@@ -79,7 +79,7 @@ Accessibility audit, performance budgets, SEO, security headers, error page, no-
 - **Player:** an accessible modal dialog (native `<dialog>` or an equivalent with focus trap) that embeds the full YouTube video using the privacy-friendly `youtube-nocookie.com` domain. The iframe is created only on click and removed on close, so nothing loads until asked and playback stops on close. Include a visible "View on Instagram" link when `instagramUrl` exists and a "Watch on YouTube" fallback link. Deep link per project via the URL hash (for example `#work/<slug>`) so a project can be shared and opens the player.
 - **QR code:** generated at build time as an SVG from `https://www.instagram.com/vantage_locus/` using a small library (for example `qrcode`). No third-party QR service. The SVG has an accessible name and sits next to the "Open Instagram" button.
 - Images through Astro's image pipeline: responsive sizes, modern formats with fallbacks, explicit width and height, lazy loading below the fold, a dominant-colour placeholder.
-- Hero: strongest still, or a short muted looping clip (self-hosted, under about 3 MB) with a poster image and a reduced-motion fallback to the still.
+- Hero: a muted, looping YouTube background video (`youtube-nocookie.com`, loaded after the page) over a poster still; the poster alone for reduced motion, Save-Data and no JavaScript (owner's choice, 7 Dec 2026).
 - Fonts: self-hosted, subset, `font-display: swap`. No third-party font CDN.
 - Hosting: Vercel from the Git repository, with the domain vantagelocus.in (owner's choice, 7 Dec 2026). The only server code is the enquiry function `api/enquiry.ts`, which emails the owner through Resend.
 - Tooling: ESLint, Prettier, TypeScript strict, EditorConfig, a pre-commit hook for lint and format, Conventional Commits.
@@ -97,7 +97,7 @@ Accessibility audit, performance budgets, SEO, security headers, error page, no-
 - **Unit tests (Vitest):** every pure logic module. Coverage gate: at least 90% lines, functions and branches on logic modules and at least 80% overall. CI fails below the gate.
 - **Content tests:** every project validates against the schema; ids and slugs are unique; every thumbnail has alt text; `youtubeId` matches the expected format; `instagramUrl`, when present, matches `https://www.instagram.com/(reel|p)/<id>/`; in strict mode no placeholder text, placeholder image or `TODO` ships.
 - **Contact tests:** no phone number, `tel:` or WhatsApp link appears anywhere; the enquiry form posts to `/api/enquiry` with labelled fields and required name, email and message; the `mailto:` link is `uttamyadav2403@gmail.com`; the Instagram link is `https://www.instagram.com/vantage_locus/`; the **QR code decodes to exactly that Instagram URL** (decode the generated SVG or its raster in the test with a QR-decoding library).
-- **Component and integration tests:** the project card hover and keyboard-focus effect (lift, overlap, z-index, shadow, reduced-motion variant); the player dialog (opens on click and on Enter and Space, loads the right video, shows the Instagram link only when present, closes on Esc, close button and backdrop, traps focus, returns focus to the card, removes the iframe on close, supports the hash deep link, handles a broken embed with a fallback link); the theme toggle if kept (system default, manual choice, persistence, no flash of the wrong theme).
+- **Component and integration tests:** the work grid (equal frames, aligned rows, no overlap at 360, 768, 1440 and 2560 px, hover that never moves a card); the player dialog (opens on click and on Enter and Space, loads the right video, shows the Instagram link only when present, closes on Esc, close button and backdrop, traps focus, returns focus to the card, removes the iframe on close, supports the hash deep link, handles a broken embed with a fallback link); the theme menu (Night by default, four themes, keyboard use, persistence, no flash of the wrong theme).
 - **End-to-end tests (Playwright):** every page loads with no console errors; header anchors scroll to the right sections on mobile and desktop; a card opens its full video; the hash link opens the right project; contact links are correct; the 404 page works; the **forbidden-features test** from section 1 passes.
 - **Accessibility tests:** axe-core on the page in each theme, zero serious or critical violations; keyboard-only run through header, grid, player and contact; visible focus states; the hover effect never hides content or controls that a keyboard or touch user needs.
 - **Visual checks:** screenshots at 360, 768 and 1440 px in each theme, reviewed before sign-off.

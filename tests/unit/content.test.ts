@@ -10,7 +10,11 @@ import { imageFiles } from '../../src/data/media';
 import { projectInputs } from '../../src/data/projects';
 
 const real: ContentInput = {
-  hero: { file: 'hero.jpg', alt: 'Uttam filming on a rooftop at dusk' },
+  hero: {
+    file: 'hero.jpg',
+    alt: 'Uttam filming on a rooftop at dusk',
+    video: { youtubeId: 'abcdefghijk', start: 5, end: 25 },
+  },
   style: {
     heading: 'How I shoot',
     paragraphs: ['Natural light first.'],
@@ -45,12 +49,27 @@ describe('content schema', () => {
     expect(() => loadContent(withPlaceholder, true)).toThrow(/style/);
     expect(loadContent(real, true).hero.file).toBe('hero.jpg');
   });
+  it('treats a hero without its video as unfinished', () => {
+    const noVideo = contentSchema.parse({ ...real, hero: { file: 'a.jpg', alt: 'A still frame' } });
+    expect(placeholderSections(noVideo)).toEqual(['hero video']);
+  });
+  it('validates the hero video id and loop times', () => {
+    const hero = (video: unknown) => ({ ...real, hero: { ...real.hero, video } });
+    expect(() => contentSchema.parse(hero({ youtubeId: 'short' }))).toThrow(/11-character/);
+    expect(() =>
+      contentSchema.parse(hero({ youtubeId: 'abcdefghijk', start: 20, end: 10 })),
+    ).toThrow(/after start/);
+    expect(() => contentSchema.parse(hero({ youtubeId: 'abcdefghijk', start: -1 }))).toThrow();
+    expect(
+      contentSchema.parse(hero({ youtubeId: 'abcdefghijk' })).hero.video?.start,
+    ).toBeUndefined();
+  });
 });
 
 describe('shipped content and media', () => {
   it('is valid, and every section is still flagged as a placeholder', () => {
     const c = loadContent(contentInput, false);
-    expect(placeholderSections(c)).toEqual(['hero', 'style', 'about']);
+    expect(placeholderSections(c)).toEqual(['hero', 'hero video', 'style', 'about']);
   });
   it('refers only to image files that exist', () => {
     expect(imageFiles('hero')).toContain(contentInput.hero.file);

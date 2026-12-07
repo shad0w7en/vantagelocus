@@ -83,7 +83,7 @@ import { ENQUIRY } from '../lib/site';
   }
   .enquiry-title {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 1.5rem;
     line-height: 1.15;
   }
@@ -96,8 +96,8 @@ import { ENQUIRY } from '../lib/site';
     gap: 0.4rem;
   }
   label {
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: 400;
+    font-size: var(--step-small);
   }
   .opt {
     font-weight: 400;
@@ -108,19 +108,19 @@ import { ENQUIRY } from '../lib/site';
     width: 100%;
     min-height: 2.75rem;
     padding: 0.6rem 0.75rem;
-    font: 400 1rem/1.4 var(--font-body);
+    font: 300 1rem/1.4 var(--font-body);
     color: var(--text);
     background: var(--surface);
     /* Muted, not the hairline colour: form boundaries need at least 3:1 contrast. */
     border: 1px solid var(--muted);
-    border-radius: 2px;
+    border-radius: 0;
   }
   textarea {
     resize: vertical;
   }
   input:focus-visible,
   textarea:focus-visible {
-    border-color: var(--accent);
+    border-color: var(--focus);
   }
   button {
     cursor: pointer;
