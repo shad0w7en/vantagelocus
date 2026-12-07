@@ -1,6 +1,6 @@
 # Design plan: vantagelocus.in
 
-Draft for owner approval, 7 Dec 2026. No site code has been written. Approving this plan unlocks Phase 3.
+Approved by the owner, 7 Dec 2026. This is design v1, built and live; git tag `design-v1` marks it so the site can return to it if a later version is not liked.
 
 ## 1. Subject, audience, job
 
@@ -222,10 +222,6 @@ My first draft followed the reference too closely. Revisions made before writing
 - Titles and categories are visible without hover, so touch and keyboard users miss nothing.
 - Thumbnails need alt text. The strict build fails if one is missing or if a placeholder is left.
 
-## 12. What I need you to decide
+## 12. Owner decisions
 
-1. Approve the dark-indigo and tungsten palette, or ask for another direction.
-2. Approve Newsreader plus Public Sans, or name a different pairing.
-3. Approve the overlap-and-bracket hover on the Work grid and the style strip.
-4. Confirm the contact layout (enquiry form, email, Instagram button, QR; no phone, updated 7 Dec 2026).
-5. Reply "approved" and I will start Phase 3 (project setup and the test harness); I will still not touch design pages until the harness is green.
+Approved 7 Dec 2026: the dark-indigo and tungsten palette, Newsreader plus Public Sans, the overlap-and-bracket hover on the Work grid and the style strip, and the contact layout (enquiry form, email, Instagram button, QR; no phone).

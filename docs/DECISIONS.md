@@ -45,3 +45,7 @@
 - No VideoObject structured data (no upload dates yet).
 - Scripts never inlined (CSP); enforced by the post-build audit.
 - Lighthouse runs on the home page only; the 404 page is intentionally not indexable.
+
+## Design versions
+
+- 7 Dec 2026: the owner approved `docs/DESIGN_PLAN.md` as design v1. Git tag `design-v1` marks it; to go back, check out or redeploy that tag. Design v2 is worked on in branch `design/v2` and needs its own approval before it replaces v1.
