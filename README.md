@@ -46,7 +46,6 @@ public/         static files, security headers, robots.txt
 tests/unit/     Vitest tests (coverage gate: 90% on src/lib, 80% overall)
 tests/e2e/      Playwright tests (smoke and accessibility)
 scripts/        post-build guard
-ci/             CI workflow to move into .github/workflows/
 docs/           prompt, design plan, open items, decisions log
 skills/         project skill files
 assets/brand/   logo files

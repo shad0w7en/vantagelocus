@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findProject, playerModel, playerModelFrom } from '../../src/lib/player';
+import { playerModelFrom } from '../../src/lib/player';
 import { validateProjects } from '../../src/lib/projects';
 
 const source = {
@@ -31,7 +31,7 @@ describe('player model', () => {
     ).toThrow();
     expect(() => playerModelFrom({ ...source, youtubeId: 'bad' })).toThrow();
   });
-  it('builds from a validated project and finds projects by slug', () => {
+  it('builds from a validated project', () => {
     const projects = validateProjects([
       {
         ...source,
@@ -40,9 +40,7 @@ describe('player model', () => {
         order: 1,
       },
     ]);
-    expect(findProject(projects, 'boxing-nationals')?.title).toBe('Boxing nationals');
-    expect(findProject(projects, 'missing')).toBeUndefined();
     const [project] = projects;
-    expect(project && playerModel(project).title).toBe('Boxing nationals');
+    expect(project && playerModelFrom(project).title).toBe('Boxing nationals');
   });
 });

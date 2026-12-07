@@ -27,11 +27,6 @@ export function youtubeWatchUrl(id: string): string {
   return `https://www.youtube.com/watch?v=${id}`;
 }
 
-export function youtubeThumbnailUrl(id: string): string {
-  assert(isValidYoutubeId(id), `Invalid YouTube id: ${id}`);
-  return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-}
-
 const HASH_PREFIX = '#work/';
 
 export function projectHash(slug: string): string {

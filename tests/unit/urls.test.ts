@@ -7,7 +7,6 @@ import {
   parseProjectHash,
   projectHash,
   youtubeEmbedUrl,
-  youtubeThumbnailUrl,
   youtubeWatchUrl,
 } from '../../src/lib/urls';
 
@@ -34,14 +33,12 @@ describe('YouTube', () => {
     expect(youtubeEmbedUrl(id)).not.toContain('autoplay');
     expect(youtubeEmbedUrl(id, { autoplay: true })).toContain('&autoplay=1');
   });
-  it('builds watch and thumbnail urls', () => {
+  it('builds watch urls', () => {
     expect(youtubeWatchUrl(id)).toBe('https://www.youtube.com/watch?v=abcDEF12345');
-    expect(youtubeThumbnailUrl(id)).toBe('https://i.ytimg.com/vi/abcDEF12345/maxresdefault.jpg');
   });
   it('refuses to build urls from invalid ids', () => {
     expect(() => youtubeEmbedUrl('bad')).toThrow();
     expect(() => youtubeWatchUrl('bad')).toThrow();
-    expect(() => youtubeThumbnailUrl('bad')).toThrow();
   });
 });
 
