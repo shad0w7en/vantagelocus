@@ -1,57 +1,76 @@
 ---
 name: vantage-locus-website
-description: Use for any work on the Vantage Locus website (vantagelocus.in), a Delhi photography, cinematography and editing brand run by Uttam Yadav. Holds the brand facts, page map, content rules and design direction.
+description: Use for any work on the Vantage Locus website (vantagelocus.in), a dark cinematic portfolio for Uttam Yadav, a Delhi cinematographer and videographer. Holds the brand facts, page structure, interaction rules, content rules and design direction.
 ---
 
 # Vantage Locus website: brand and content brief
 
 This file says WHAT the site is. `docs/PROJECT_PROMPT.md` says HOW to build it and in what order. Read both before planning. Write no site code until the owner approves the design plan.
 
+Last updated 7 Dec 2026, after the owner's second brief (primary design reference and interaction requirements). Where this file and an earlier instruction disagree, this file wins.
+
+## What the site is
+A professional **cinematographer's portfolio**, not a business or e-commerce site. Visitors should be able to explore the work, watch complete videos, understand the visual style, and contact Uttam easily, with no unnecessary navigation.
+
 ## Brand facts (confirmed by the owner)
-- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Cinematographer.
-- Tagline: **Your Story, Our Lens.** (The original logo spells it "LENSE". The site uses "Lens", as on Instagram.)
+- Brand: **Vantage Locus**. Person behind it: **Uttam Yadav**, Photographer & Cinematographer. The portfolio leads with his cinematography and videography.
+- Tagline: **Your Story, Our Lens.** (The old logo spells it "LENSE". The site uses "Lens".)
 - Base: Delhi, India. Line to use: "Based in Delhi, shooting across India."
 - Domain: vantagelocus.in.
 - Phone: not published (owner's decision, 7 Dec 2026). Enquiries come through the enquiry form, email and Instagram.
-- Email: uttamyadav2403@gmail.com (published publicly, confirmed).
-- Instagram: @vantage_locus (main). A second account, @uttam_visuals, belongs to the same owner and points to the first; do not link it unless asked. YouTube channel: youtube.com/@uttamyadav-np6cl.
-- Team: only Uttam for now, with friends helping. Write copy in a way that still works when a team is added. Do not claim a team, a studio or an office.
+- Email: uttamyadav2403@gmail.com (public, confirmed).
+- Instagram: @vantage_locus, https://www.instagram.com/vantage_locus/ (main). A second account, @uttam_visuals, belongs to the same owner; do not link it unless asked.
+- YouTube channel: youtube.com/@uttamyadav-np6cl.
+- Team: only Uttam for now, with friends helping. Do not claim a team, studio or office.
 
-## Services (exactly four)
-1. Photography
-2. Cinematography
-3. Video editing
-4. Photo editing
+## Primary design reference: reilinjoey.com
+The owner likes its dark cinematic theme, minimal typography, basic fonts, professional palette and clean layout. What was observed there (Dec 2026):
+- A dark teal-navy page, a blurred cinematic hero with a large serif all-caps name, a short subtitle and a "View Work" button, and a simple top menu.
+- Work shown as an edge-to-edge grid of 16:9 thumbnails, three across, with a centred all-caps title under each.
+- A "What I'm working on" section: three portrait cards that **overlap each other**. The middle one sits raised and larger. Hovering a card lifts it above its neighbours with a soft shadow. The text inside is small and centred, with a dark-red button.
+- Serif display headings with a plain sans-serif for menu and body.
 
-Choreography was removed: it was a mix-up with cinematography. There is no Studio page and no studio rental.
+**Take:** the dark cinematic mood, the restrained typography and the overlap-and-lift hover effect. **Do not copy:** its layout details, exact colours, fonts, wording, store, agency link, cookie banner or any of its content. The result must look like Vantage Locus, not like a re-skin of that site. Choose a palette, type pairing and composition that are the owner's own.
 
-## Pages (exactly five)
-1. **Home:** opens with the work, not a slogan: a full-bleed hero (reel or the strongest still), the four services, a few featured projects, and a "Request a quote" call to action.
-2. **Work:** one grid, filterable by Photography, Cinematography, Editing. Each project opens to a detail view with stills or an embedded video. Editing items can use a before/after slider (photo) or raw-next-to-final (video).
-3. **Services:** the four services: what the client gets and how a project runs. No prices.
-4. **About:** who Uttam is, from facts the owner supplies, in plain first-person or "Vantage Locus" voice.
-5. **Contact / Request a quote:** form (name, phone or WhatsApp, service, shoot date, city, optional budget range, message), WhatsApp button, email, Instagram, YouTube.
+## Required interaction (the owner's words, summarised)
+- Project cards **pop out and overlap neighbouring content** on hover, like the reference. Keep it subtle: lift, slight scale, shadow, raised z-index. Keyboard focus triggers the same effect. On touch devices there is no hover, so a tap opens the player. Respect `prefers-reduced-motion` by dropping the scale and movement and keeping a clear outline.
+- **Every video project plays the complete video directly on the site** (not just a short preview). Clicking or pressing Enter on a thumbnail opens an accessible player dialog with the full video. The embed loads only on click. Hover may show a title and a play icon; it does not need to play a clip.
+- **Every project links to its Instagram post or reel** where one exists ("View on Instagram"). Projects without an Instagram post simply omit the link.
+- Keep the design minimal and professional. No decorative animation, no clutter, no autoplaying audio.
+
+## Hard exclusions
+No shopping cart, checkout, buy buttons or any e-commerce. No sign-up, login, account or newsletter. No cookie banner (there are no trackers). No prices. No testimonials or reviews. No studio page. No choreography.
+
+## Structure (single page, anchored sections; keep navigation minimal)
+Header: logo, links to Work, About and Contact, and an Instagram icon link that is always visible.
+1. **Hero:** "Uttam Yadav", "Cinematographer", the line "Based in Delhi, shooting across India.", and a "View work" button. The background is the strongest still or a short muted looping clip with a poster image.
+2. **Work:** a well-organised thumbnail grid of video projects, 16:9, titles shown, with the overlap-and-lift hover. Each opens the full-video player. Order by importance, not date, unless the owner says otherwise.
+3. **Selected stills or style strip:** a short row of frames that shows his visual style, with two or three sentences in the owner's words. This is where the overlapping-cards effect can also be used. Placeholder copy until the owner supplies it.
+4. **About:** brief, from facts the owner supplies. One line mentions photography and editing as supporting skills. Do not make them separate sections.
+5. **Contact (dedicated section):** an enquiry form (Vercel Function `api/enquiry.ts`, emailed to the owner through Resend), email (`mailto:`), an Instagram button, and an **Instagram QR code** that opens https://www.instagram.com/vantage_locus/. Generate the QR at build time as an SVG (no third-party service), and test that it decodes to that exact URL.
+6. **Footer:** logo, tagline, Instagram and YouTube links.
+
+## Decisions to confirm with the owner (defaults shown; do not block on them)
+- The earlier plan had a Services page and a "Request a quote" form. The new brief reads as a portfolio with a simple contact section, so there is **no Services page**. Updated 7 Dec 2026: the owner removed the phone number and asked for an **enquiry form** (name, email, shoot, date, city, message; no budget or price field); enquiries go through the form, email and Instagram.
+- Photography and photo editing: the default is a one-line mention in About, not a gallery. A photo gallery can be added later.
+- Themes: the design is dark and cinematic by default. The earlier request for a light theme is kept as a secondary toggle unless the owner drops it. Confirm.
 
 ## Content rules
-- No prices anywhere. The call to action is "Request a quote".
-- No testimonials or reviews section. The owner has none. Do not invent clients, reviews, numbers, awards, years of experience or project names.
-- Work items come from files the owner supplies. Until then, use placeholders that are clearly marked and that fail a strict production build, so a placeholder cannot ship by accident.
-- Do not reuse photos from Instagram unless the owner supplies the files.
-- Copy: plain, specific, active voice, sentence case. Buttons say what happens ("Request a quote", "Send enquiry"). No filler such as "capturing moments" or "where stories come alive".
+- Never invent clients, reviews, numbers, awards, years of experience, project titles or contact details.
+- Project data lives in one typed file (see the prompt). Until the owner supplies real videos, use clearly marked placeholders that fail a strict production build, so a placeholder cannot ship.
+- Do not reuse photos or video from Instagram or YouTube unless the owner supplies the files or the YouTube links; the player embeds from YouTube, and thumbnails come from the owner's own exported frames or YouTube's thumbnail for that video.
+- Copy: plain, specific, active voice, sentence case. No filler such as "capturing moments" or "where stories come alive".
 
-## Design direction (propose in the plan; owner approves)
-- Brand identity is a camera line-sketch logo with a script wordmark. The owner said NOT to reuse the logo's sage-green and brown theme. Choose a fresh palette for the site.
-- Both a dark theme and a light theme, with a visible toggle. Default to the visitor's device setting and remember their choice.
-- The work is the star. Photos and video carry the colour; the interface stays quiet.
-- The owner's one reference is reilinjoey.com: a dark cinematic filmmaker site with a full-screen video hero and an edge-to-edge 16:9 thumbnail grid with centred titles. Take the full-bleed hero and the clean edge-to-edge grid. Do not copy its template feel, layout details or any of its content. It also has a store, which Vantage Locus does not.
-- Follow the `frontend-design` skill in this folder: write a compact design plan (palette as named hex values, type, layout with ASCII wireframes, principles), review it against the brief, revise anything generic, and only then build.
-- The owner's feed shows boxing and judo action, food, still life, motorbikes, landscape and heritage architecture. The layout must handle portrait and landscape media without bad crops.
+## Design direction (the owner approves the plan before any build)
+- Follow the `frontend-design` skill in this folder: write a compact design plan (named hex palette, type, layout with ASCII wireframes, principles), review it against the brief, revise anything generic, then build.
+- The owner's feed shows boxing and judo action, food, still life, motorbikes, landscape and heritage architecture, so the layout must handle portrait and landscape media without bad crops.
+- The palette is the owner's own and is not the old logo's sage green and brown.
 
 ## Logo
-The only logo today is `assets/brand/logo-original.png`, a raster image on a green background. Make a clean single-colour SVG (stroke and fill use `currentColor`, so one file works in both themes), with the tagline spelled "Lens". Optionally add a small "VL" mark for the favicon. The owner may accept an improved redraw; keep the idea (camera sketch plus script wordmark) recognisable.
+Only a raster logo exists today (`assets/brand/logo-original.png`, camera line sketch plus script wordmark on green). Make a clean single-colour SVG (strokes and fills use `currentColor`) with the tagline spelled "Lens", and a small "VL" mark for the favicon. The owner may accept an improved redraw; keep the idea recognisable but do not use the old green and brown.
 
 ## Missing from the owner (use placeholders, do not block)
-- Final photos and videos (15 to 20 stills, 2 or 3 videos).
-- About-page facts.
-- The form-to-email service key (Web3Forms or similar).
-- The hosting account and domain registrar details.
+- The list of video projects: title, YouTube link for the full video, Instagram post or reel link, a thumbnail or a frame, a one-line description.
+- The hero still or clip, and the stills for the style strip.
+- About-page facts and the owner's own words for the style paragraph.
+- Hosting account and domain registrar details.

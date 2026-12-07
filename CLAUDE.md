@@ -8,6 +8,15 @@ Start here:
 2. `skills/vantage-locus-website/SKILL.md`: brand facts, pages, content rules, design direction.
 3. `skills/frontend-design/SKILL.md`: design process.
 4. `skills/webapp-testing/SKILL.md`: Playwright testing of the running site.
+5. `docs/FRONTEND_PROMPT.md`: how the skills below combine for front-end work, and which parts of each to ignore.
+
+Reference skills, highest priority first. The project's own rules (this file, the brand skill, `docs/PROJECT_PROMPT.md`, the approved `docs/DESIGN_PLAN.md`) always win. When two outside skills conflict, the one from the repo with more GitHub stars wins (counted 7 Dec 2026):
+
+1. `skills/frontend-design` and `skills/webapp-testing` (anthropics/skills, 205k stars).
+2. `skills/design-md/vercel/DESIGN.md` (VoltAgent/awesome-design-md, 136k): an example of a complete design spec. Use its structure, not its look (white canvas, Geist, mesh gradients).
+3. `skills/taste-skill` (Leonxlnx/taste-skill, 126k): copy, layout and motion rules. Trimmed to SKILL.md plus the copy, layout and motion references; its scripts, assets and checker were removed, so ignore the steps that run them, its business-kind table (it would forbid our dark page), stock-photo stand-ins and phone bar.
+4. `skills/playwright-cli` (microsoft/playwright-cli, 16k): interactive browser checks with `playwright-cli` (install with `npm i -g @playwright/cli`). Supplements the Playwright test suite.
+5. `skills/image-to-code` (Leonxlnx/imagegen-skills, 140): hero minimalism, anti-clutter and how to analyse a reference image. Ignore its "generate images first, then code" order; the design plan gate comes first.
 
 Rules that always apply (updated 7 Dec 2026):
 
