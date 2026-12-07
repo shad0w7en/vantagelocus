@@ -16,6 +16,8 @@
   --step-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-l: clamp(3rem, 6vw, 5rem);
+  --space-m: clamp(2rem, 4vw, 3rem);
   --max: 90rem;
   --header-h: 4rem;
 }

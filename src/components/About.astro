@@ -7,15 +7,17 @@ interface Props {
 const { about } = Astro.props;
 ---
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="body">
+<section class="section tight" id="about" aria-labelledby="about-title">
+  <div class="split">
     <h2 class="section-title" id="about-title">
       {about.heading}
     </h2>
-    {about.paragraphs.map((p) => (
-      <p>{p}</p>
-    ))}
-    <p class="supporting">{about.supportingLine}</p>
+    <div class="body">
+      {about.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+      <p class="supporting">{about.supportingLine}</p>
+    </div>
   </div>
 </section>
 
@@ -25,10 +27,13 @@ const { about } = Astro.props;
     gap: 1rem;
     max-width: 64ch;
   }
-  .body .section-title {
-    margin-bottom: 0.5rem;
-  }
   .supporting {
     color: var(--muted);
+  }
+  /* Desktop: the heading sits in the left column, the text in the right, under the stills. */
+  @media (min-width: 56rem) {
+    .section-title {
+      margin-bottom: 0;
+    }
   }
 </style>

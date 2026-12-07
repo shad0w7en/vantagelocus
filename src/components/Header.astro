@@ -64,8 +64,10 @@ import ThemeToggle from './ThemeToggle.astro';
       transparent
     );
   }
-  .site-header[data-scrolled] {
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  /* Solid once scrolled, so nothing shows through behind the logo. Light starts solid on paper. */
+  .site-header[data-scrolled],
+  :global(html[data-theme='light']) .site-header {
+    background: var(--bg);
     border-bottom: 1px solid var(--rule);
   }
   .bar {

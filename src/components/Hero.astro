@@ -22,8 +22,9 @@ const { hero } = Astro.props;
   <div class="scrim"></div>
   <div class="hero-copy">
     <h1>{SITE.person}</h1>
-    <p class="role">{SITE.role}</p>
-    <p class="base">{SITE.baseLine}</p>
+    <p class="intro">
+      {SITE.role}. {SITE.baseLine}
+    </p>
     <a class="button" href="#work">
       View work
     </a>
@@ -74,15 +75,32 @@ const { hero } = Astro.props;
     letter-spacing: -0.02em;
     line-height: 1.02;
   }
-  .role {
-    font-family: var(--font-display);
-    font-size: var(--step-title);
-    font-weight: 300;
+  /* One quiet line under the name, so the name is the only focal point. */
+  .intro {
+    max-width: 60ch;
+    text-wrap: balance;
+    margin: 0.5rem 0 1.5rem;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
   }
-  .base {
-    color: var(--muted);
-    max-width: 30ch;
-    margin-bottom: 1.25rem;
+
+  /* Light: the image is a clean full-width band under the paper header, and the words sit on paper below it. */
+  :global(html[data-theme='light']) .hero {
+    display: block;
+    min-height: 0;
+    margin-top: var(--header-h);
+  }
+  :global(html[data-theme='light']) .hero :global(.hero-img),
+  :global(html[data-theme='light']) .hero :global(picture) {
+    position: static;
+    display: block;
+    height: min(62svh, 40rem);
+  }
+  :global(html[data-theme='light']) .scrim {
+    display: none;
+  }
+  :global(html[data-theme='light']) .hero-copy {
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {

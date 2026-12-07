@@ -80,7 +80,21 @@ svg {
 .section {
   max-width: var(--max);
   margin-inline: auto;
-  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
+  padding: var(--space-l) var(--gutter);
+}
+
+/* Short sections (style strip, About) take the medium step so they do not float in empty bands. */
+.section.tight {
+  padding-block: var(--space-m);
+}
+
+/* Desktop columns shared by the style strip and About, so their edges line up. */
+@media (min-width: 56rem) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
 }
 
 .section-title {

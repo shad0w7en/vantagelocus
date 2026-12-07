@@ -1,6 +1,6 @@
 # Design plan v2: proposed changes
 
-Draft for owner approval, 7 Dec 2026. Design v1 (`docs/DESIGN_PLAN.md`, git tag `design-v1`) stays the base: same palette, fonts, sections, hover idea and contact layout. v2 only fixes what the v1 screenshots show and applies the new front-end skills (`docs/FRONTEND_PROMPT.md`). Nothing here is built until the owner approves it.
+Approved by the owner, 7 Dec 2026: all five changes, with the work grid aligned at rest. Design v1 (`docs/DESIGN_PLAN.md`, git tag `design-v1`) stays the base: same palette, fonts, sections, hover idea and contact layout. v2 only fixes what the v1 screenshots show and applies the new front-end skills (`docs/FRONTEND_PROMPT.md`). Nothing here is built until the owner approves it.
 
 Screenshots reviewed: 1440 x 900 and 390 x 844, dark and light, plus a hovered card.
 
@@ -48,6 +48,4 @@ The page is still all placeholders. Real content will change how it looks more t
 
 ## Owner decisions
 
-1. Approve changes 1 to 5, or name the ones to drop.
-2. For change 2, choose aligned at rest (proposed) or keep the stagger.
-3. Reply "approved" and v2 is built on branch `design/v2`, checked with `npm run check` and screenshots at 360, 768 and 1440 px in both themes, and shown before it goes live. `design-v1` remains the way back.
+Approved 7 Dec 2026: changes 1 to 5; change 2 as proposed (aligned at rest). Built on branch `design/v2`; `design-v1` remains the way back.

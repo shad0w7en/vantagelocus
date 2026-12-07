@@ -9,8 +9,8 @@ interface Props {
 const { style } = Astro.props;
 ---
 
-<section class="section" id="style" aria-labelledby="style-title">
-  <div class="layout">
+<section class="section tight" id="style" aria-labelledby="style-title">
+  <div class="layout split">
     <div class="text">
       <h2 class="section-title" id="style-title">
         {style.heading}
@@ -39,7 +39,7 @@ const { style } = Astro.props;
 <style>
   .layout {
     display: grid;
-    gap: 2.5rem;
+    row-gap: 2.5rem;
     align-items: center;
   }
   .text {
@@ -79,10 +79,6 @@ const { style } = Astro.props;
 
   /* Desktop: portrait stills overlap on a shared baseline, the middle one raised; hovering lifts one above the rest. */
   @media (min-width: 56rem) {
-    .layout {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(2rem, 5vw, 5rem);
-    }
     .stills {
       overflow: visible;
       gap: 0;

@@ -28,19 +28,13 @@ const { projects } = Astro.props;
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  /* Desktop: three columns whose cards overlap their neighbours, middle column dropped so rows interlock. */
+  /* Desktop: three aligned columns with a narrow gap. The lift on hover or focus covers the gap and overlaps the neighbours. */
   @media (min-width: 56rem) {
     .grid {
       grid-template-columns: repeat(3, 1fr);
-      column-gap: 0;
-      row-gap: 3.5rem;
+      column-gap: 0.5rem;
+      row-gap: 3rem;
       align-items: start;
-    }
-    .grid :global(.card-item) {
-      margin-inline: -1.25%;
-    }
-    .grid :global(.card-item:nth-child(3n + 2)) {
-      margin-top: 1.75rem;
     }
   }
 </style>
