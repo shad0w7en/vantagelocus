@@ -1,4 +1,4 @@
-import { matchingCount, statusText, stepIndex, visiblePhotos } from '../lib/photos';
+import { matchingCount, statusText, stepIndex, visiblePhotos, withinRows } from '../lib/photos';
 
 const section = document.querySelector<HTMLElement>('[data-photos]');
 const grid = section?.querySelector<HTMLElement>('[data-grid]');
@@ -16,18 +16,29 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (section && grid && more && status) {
   const items = [...grid.querySelectorAll<HTMLLIElement>(':scope > li')];
   const categories = items.map((li) => li.dataset['category'] ?? '');
-  const step = Number(grid.dataset['step']) || 12;
+  const step = Number(grid.dataset['rows']) || 2;
   let filter = 'All';
-  let limit = step;
+  let rows = step;
 
   // --- Category buttons and "Show more" -------------------------------------------------------
+  // Shows whole rows only: lay out every matching photo, measure where the rows fall, then hide
+  // everything below the first `rows` rows. How many photos that is depends on the screen width.
   const apply = (announce: boolean): void => {
-    const shown = visiblePhotos(categories, filter, limit);
+    const matches = visiblePhotos(categories, filter, Infinity);
+    grid.removeAttribute('data-cut');
+    items.forEach((li, i) => {
+      li.hidden = !matches[i];
+    });
+    const shown = withinRows(
+      items.map((li, i) => (matches[i] ? li.offsetTop : null)),
+      rows,
+    );
     items.forEach((li, i) => {
       li.hidden = !shown[i];
     });
     const total = matchingCount(categories, filter);
-    const count = Math.min(limit, total);
+    const count = shown.filter(Boolean).length;
+    grid.toggleAttribute('data-cut', count < total);
     more.hidden = count >= total;
     if (announce) status.textContent = statusText(count, total, filter);
   };
@@ -35,7 +46,7 @@ if (section && grid && more && status) {
   filters?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
     button.addEventListener('click', () => {
       filter = button.dataset['filter'] ?? 'All';
-      limit = step;
+      rows = step;
       filters.querySelectorAll('[data-filter]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b === button));
       });
@@ -44,11 +55,19 @@ if (section && grid && more && status) {
   });
   more.addEventListener('click', () => {
     const before = items.filter((li) => !li.hidden).length;
-    limit += step;
+    rows += step;
     apply(true);
     // Move focus to the first new photo, so keyboard users carry on where the list grew.
     const visible = items.filter((li) => !li.hidden);
     visible[before]?.querySelector<HTMLElement>('a')?.focus();
+  });
+  // Rows hold more or fewer photos as the width changes, so measure again after a resize.
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      apply(false);
+    }, 150);
   });
   if (filters) filters.hidden = false;
   apply(false);

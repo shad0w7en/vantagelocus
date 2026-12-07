@@ -4,8 +4,8 @@ import { z } from 'zod';
 export const PHOTO_CATEGORIES = ['Travel', 'Product', 'Events'] as const;
 export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
 
-/** Photos shown before "Show more", and how many more each press adds. */
-export const PHOTOS_STEP = 12;
+/** Rows of photos shown before "Show more", and how many more rows each press adds (owner's choice, 7 Dec 2026). */
+export const PHOTO_ROWS = 2;
 
 const photo = z.object({
   /** Path inside src/assets/photos, e.g. `travel/ladakh-road.jpg`. */
@@ -86,6 +86,18 @@ export function visiblePhotos(
     shown += 1;
     return shown <= limit;
   });
+}
+
+/**
+ * Which photos fall within the first `rows` rows. `tops` holds each photo's distance from the top
+ * of the grid, or null for a photo the filter hides. Photos on one row share a top (to the pixel).
+ */
+export function withinRows(tops: readonly (number | null)[], rows: number): boolean[] {
+  const rowTops = [...new Set(tops.filter((t): t is number => t !== null).map(Math.round))].sort(
+    (a, b) => a - b,
+  );
+  const cutoff = rowTops[rows];
+  return tops.map((t) => t !== null && (cutoff === undefined || Math.round(t) < cutoff));
 }
 
 /** How many photos match a filter in all, so the page knows whether "Show more" is needed. */

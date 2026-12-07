@@ -2,6 +2,20 @@ import { expect, test, type Page } from '@playwright/test';
 
 const tiles = (page: Page) => page.locator('#photos li.item');
 const shown = (page: Page) => page.locator('#photos li.item:not([hidden])');
+/** How many photos and rows show, and how far the last row shown falls short of the right edge. */
+const rowsShown = (page: Page) =>
+  page.locator('[data-grid]').evaluate((grid) => {
+    const boxes = [...grid.querySelectorAll(':scope > li:not([hidden])')].map((li) =>
+      li.getBoundingClientRect(),
+    );
+    const tops = [...new Set(boxes.map((b) => Math.round(b.top)))].sort((a, b) => a - b);
+    const last = boxes.filter((b) => Math.round(b.top) === tops.at(-1));
+    return {
+      count: boxes.length,
+      rows: tops.length,
+      rightGap: grid.getBoundingClientRect().right - Math.max(...last.map((b) => b.right)),
+    };
+  });
 
 test.describe('photographs', () => {
   test('sit after Work, with a header link and buttons for each category', async ({ page }) => {
@@ -14,17 +28,35 @@ test.describe('photographs', () => {
     await expect(filters.first()).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('show 12 first, and "Show more" adds the rest', async ({ page }) => {
+  test('show two full rows first, and "Show more" adds two rows at a time', async ({ page }) => {
     await page.goto('/');
     const total = await tiles(page).count();
-    expect(total).toBeGreaterThan(12);
-    await expect(shown(page)).toHaveCount(12);
+    const before = await rowsShown(page);
+    expect(before.rows).toBe(2);
+    expect(before.count).toBeLessThan(total);
+    // The second row is cut cleanly: it reaches the right edge like the first.
+    expect(before.rightGap).toBeLessThanOrEqual(2);
     await page.getByRole('button', { name: 'Show more' }).click();
-    await expect(shown(page)).toHaveCount(Math.min(24, total));
-    await expect(page.locator('[data-status]')).toHaveText(`Showing ${String(total)} photos`);
-    if (total <= 24) await expect(page.getByRole('button', { name: 'Show more' })).toBeHidden();
+    const after = await rowsShown(page);
+    expect(after.count).toBeGreaterThan(before.count);
+    if (after.count < total) expect(after.rows).toBe(4);
+    else await expect(page.getByRole('button', { name: 'Show more' })).toBeHidden();
     // Focus moves to the first newly shown photo.
-    await expect(shown(page).nth(12).locator('a')).toBeFocused();
+    await expect(shown(page).nth(before.count).locator('a')).toBeFocused();
+    // Pressing until the end shows every photo.
+    while (await page.getByRole('button', { name: 'Show more' }).isVisible())
+      await page.getByRole('button', { name: 'Show more' }).click();
+    await expect(shown(page)).toHaveCount(total);
+    await expect(page.locator('[data-status]')).toHaveText(`Showing ${String(total)} photos`);
+  });
+
+  test('keep two rows on a resize', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'viewport is set explicitly; run once');
+    await page.goto('/');
+    for (const width of [900, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(async () => (await rowsShown(page)).rows).toBe(2);
+    }
   });
 
   test('a category button shows only that category', async ({ page }) => {
@@ -73,22 +105,23 @@ test.describe('photographs', () => {
     page,
   }) => {
     await page.goto('/');
+    const n = await shown(page).count();
     const second = shown(page).nth(1).locator('a');
     await second.click();
     const viewer = page.locator('#viewer');
     await expect(viewer).toBeVisible();
-    await expect(viewer.locator('[data-count]')).toHaveText('2 of 12');
+    await expect(viewer.locator('[data-count]')).toHaveText(`2 of ${String(n)}`);
     await expect(viewer.locator('[data-image]')).toHaveAttribute(
       'alt',
       (await second.locator('img').getAttribute('alt')) ?? '',
     );
     await page.keyboard.press('ArrowRight');
-    await expect(viewer.locator('[data-count]')).toHaveText('3 of 12');
+    await expect(viewer.locator('[data-count]')).toHaveText(`3 of ${String(n)}`);
     await page.getByRole('button', { name: 'Previous photo' }).click();
     await page.getByRole('button', { name: 'Previous photo' }).click();
     // Wraps from the first to the last.
     await page.keyboard.press('ArrowLeft');
-    await expect(viewer.locator('[data-count]')).toHaveText('12 of 12');
+    await expect(viewer.locator('[data-count]')).toHaveText(`${String(n)} of ${String(n)}`);
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
     await expect(second).toBeFocused();

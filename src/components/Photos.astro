@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import Media from './Media.astro';
 import { image } from '../data/media';
-import { PHOTOS_STEP, categoriesIn, shapeFor, type Photo } from '../lib/photos';
+import { PHOTO_ROWS, categoriesIn, shapeFor, type Photo } from '../lib/photos';
 
 interface Props {
   photos: Photo[];
@@ -39,7 +39,7 @@ const items = await Promise.all(
       </div>
     )}
     <p class="visually-hidden" role="status" data-status />
-    <ul class="rows" data-grid data-step={PHOTOS_STEP}>
+    <ul class="rows" data-grid data-rows={PHOTO_ROWS}>
       {items.map(({ photo, src, full, shape }) => (
         <li class:list={['item', shape]} data-category={photo.category}>
           <a
@@ -131,6 +131,10 @@ const items = await Promise.all(
   .rows::after {
     content: '';
     flex-grow: 1000;
+  }
+  /* Cut after a full row: no filler, so the last row shown stretches to the edge like the others. */
+  .rows[data-cut]::after {
+    display: none;
   }
   .item {
     position: relative;

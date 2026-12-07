@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  PHOTOS_STEP,
+  PHOTO_ROWS,
   PHOTO_CATEGORIES,
   categoriesIn,
   loadPhotos,
@@ -10,6 +10,7 @@ import {
   statusText,
   stepIndex,
   visiblePhotos,
+  withinRows,
 } from '../../src/lib/photos';
 import { photosInput } from '../../src/data/photos';
 import { imageFiles } from '../../src/data/media';
@@ -44,7 +45,7 @@ describe('photo data', () => {
     const files = imageFiles('photos');
     for (const p of photosInput.photos) expect(files).toContain(p.file.split('/').pop());
     expect(loadPhotos(photosInput, false).placeholder).toBe(true);
-    expect(photosInput.photos.length).toBeGreaterThan(PHOTOS_STEP);
+    expect(photosInput.photos.length).toBeGreaterThan(12);
   });
 });
 
@@ -71,6 +72,15 @@ describe('filter and show more', () => {
     expect(visiblePhotos(cats, 'All', 3)).toEqual([true, true, true, false, false]);
     expect(visiblePhotos(cats, 'Travel', 2)).toEqual([true, false, true, false, false]);
     expect(visiblePhotos(cats, 'Events', 12)).toEqual([false, false, false, true, false]);
+  });
+  it('keeps whole rows: two at first', () => {
+    expect(PHOTO_ROWS).toBe(2);
+    // Three rows at 0, 300 and 600 px; the filter hides the fourth photo.
+    const tops = [0, 0, 300.4, null, 299.6, 600, 600];
+    expect(withinRows(tops, 2)).toEqual([true, true, true, false, true, false, false]);
+    expect(withinRows(tops, 1)).toEqual([true, true, false, false, false, false, false]);
+    expect(withinRows(tops, 4)).toEqual([true, true, true, false, true, true, true]);
+    expect(withinRows([], 2)).toEqual([]);
   });
   it('counts the matches', () => {
     expect(matchingCount(cats, 'All')).toBe(5);
