@@ -33,6 +33,21 @@ export function loadPhotos(input: PhotosInput, strict: boolean): Photos {
   return photos;
 }
 
+/**
+ * Merges lists into one, spreading each evenly through the result in proportion to its length, so
+ * the All view mixes every category from the first row instead of showing one category at a time.
+ * Each list keeps its own order, so a single category's view is unchanged. Ties go to the earlier
+ * list.
+ */
+export function spreadEvenly<T>(lists: readonly (readonly T[])[]): T[] {
+  return lists
+    .flatMap((items, list) =>
+      items.map((item, i) => ({ item, list, at: (i + 0.5) / items.length })),
+    )
+    .sort((a, b) => a.at - b.at || a.list - b.list)
+    .map((x) => x.item);
+}
+
 /** Categories that have at least one photo, in button order. */
 export function categoriesIn(photos: readonly Pick<Photo, 'category'>[]): PhotoCategory[] {
   return PHOTO_CATEGORIES.filter((c) => photos.some((p) => p.category === c));

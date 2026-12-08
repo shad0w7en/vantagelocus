@@ -1,7 +1,8 @@
-import type { PhotoCategory, PhotosInput } from '../lib/photos';
+import { spreadEvenly, type PhotoCategory, type PhotosInput } from '../lib/photos';
 
 /**
- * ADD YOUR PHOTOS HERE. One line per photo, in the order they should appear.
+ * ADD YOUR PHOTOS HERE. One line per photo, in the order they should appear in their category.
+ * The All view mixes the categories evenly (see spreadEvenly).
  * Put each file in src/assets/photos/<folder>/ (for example travel/ladakh-road.jpg) and name it
  * in `file`. Resize big camera files to about 2400 px on the long side first; the build makes the
  * smaller versions.
@@ -103,11 +104,13 @@ const list = (folder: string, category: PhotoCategory, entries: Entry[]) =>
   entries.map(([file, alt]) => ({ file: `${folder}/${file}`, category, alt }));
 
 export const photosInput: PhotosInput = {
-  photos: [
-    ...list('travel', 'Travel', travel),
-    ...list('portraits', 'Portraits', portraits),
-    ...list('sports', 'Sports', sports),
-    ...list('food', 'Food', food),
-  ],
+  // Mixed so the All view shows every category from the first row; each category keeps the
+  // order written above.
+  photos: spreadEvenly([
+    list('travel', 'Travel', travel),
+    list('portraits', 'Portraits', portraits),
+    list('sports', 'Sports', sports),
+    list('food', 'Food', food),
+  ]),
   placeholder: false,
 };

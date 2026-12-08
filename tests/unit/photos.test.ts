@@ -12,6 +12,7 @@ import {
   visiblePhotos,
   withinRows,
   lastRowFit,
+  spreadEvenly,
 } from '../../src/lib/photos';
 import { photosInput } from '../../src/data/photos';
 import { imageFiles } from '../../src/data/media';
@@ -109,5 +110,25 @@ describe('last row fit', () => {
     // Three 3:2 photos: 900 + 20 gap = 920, over 85% of 1000.
     expect(lastRowFit([1.5, 1.5, 1.5], 200, 10, 1000)).toBe('stretch');
     expect(lastRowFit([1.5, 1.5], 200, 10, 1000)).toBe('match');
+  });
+});
+
+describe('spreading categories', () => {
+  it('spreads each list evenly and keeps its order', () => {
+    expect(spreadEvenly([['a1', 'a2', 'a3', 'a4'], ['b1', 'b2'], ['c1']])).toEqual([
+      'a1',
+      'b1',
+      'a2',
+      'c1',
+      'a3',
+      'b2',
+      'a4',
+    ]);
+    expect(spreadEvenly([[], ['x']])).toEqual(['x']);
+  });
+
+  it('shows every category among the first photos of the All view', () => {
+    const first = photosInput.photos.slice(0, 2 * PHOTO_CATEGORIES.length);
+    expect(new Set(first.map((p) => p.category))).toEqual(new Set(PHOTO_CATEGORIES));
   });
 });
