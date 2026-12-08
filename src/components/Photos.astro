@@ -144,6 +144,12 @@ const items = await Promise.all(
   .item[hidden] {
     display: none;
   }
+  /* Set by the script once every photo shows: the last row takes the height of the row above,
+     and each photo's width follows from its shape. Outranks the shape classes below. */
+  .rows .item[data-last] {
+    flex: 0 0 auto;
+    height: var(--last-height);
+  }
   .r2x3 {
     flex: 0.6667 1 calc(var(--row) * 0.6667);
     aspect-ratio: 2 / 3;
@@ -195,6 +201,9 @@ const items = await Promise.all(
   }
   .photo :global(img) {
     filter: brightness(0.94);
+    /* Keeps the picture on its own layer at rest too. Without this the browser moves it off the
+       layer when the zoom-out ends, and it visibly snaps a little sharper and shifts. */
+    will-change: transform, filter;
     transition:
       filter 300ms ease-out,
       transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);

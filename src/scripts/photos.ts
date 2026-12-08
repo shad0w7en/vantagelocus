@@ -1,4 +1,11 @@
-import { matchingCount, statusText, stepIndex, visiblePhotos, withinRows } from '../lib/photos';
+import {
+  lastRowFit,
+  matchingCount,
+  statusText,
+  stepIndex,
+  visiblePhotos,
+  withinRows,
+} from '../lib/photos';
 
 const section = document.querySelector<HTMLElement>('[data-photos]');
 const grid = section?.querySelector<HTMLElement>('[data-grid]');
@@ -23,9 +30,37 @@ if (section && grid && more && status) {
   // --- Category buttons and "Show more" -------------------------------------------------------
   // Shows whole rows only: lay out every matching photo, measure where the rows fall, then hide
   // everything below the first `rows` rows. How many photos that is depends on the screen width.
+  // With every photo shown, the last row takes the height of the row above, or stretches across
+  // the width when it is nearly full, so it lines up with the rows above.
+  const fitLastRow = (visible: HTMLLIElement[]): void => {
+    const tops = [...new Set(visible.map((li) => li.offsetTop))].sort((a, b) => a - b);
+    if (tops.length < 2) return;
+    const last = visible.filter((li) => li.offsetTop === tops.at(-1));
+    const above = visible.find((li) => li.offsetTop === tops.at(-2));
+    if (!above) return;
+    const height = above.getBoundingClientRect().height;
+    const ratios = last.map((li) => {
+      const box = li.getBoundingClientRect();
+      return box.width / box.height;
+    });
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    if (lastRowFit(ratios, height, gap, grid.clientWidth) === 'stretch') {
+      grid.setAttribute('data-cut', '');
+      return;
+    }
+    grid.style.setProperty('--last-height', `${String(height)}px`);
+    last.forEach((li) => {
+      li.setAttribute('data-last', '');
+    });
+  };
+
   const apply = (announce: boolean): void => {
     const matches = visiblePhotos(categories, filter, Infinity);
     grid.removeAttribute('data-cut');
+    grid.style.removeProperty('--last-height');
+    items.forEach((li) => {
+      li.removeAttribute('data-last');
+    });
     items.forEach((li, i) => {
       li.hidden = !matches[i];
     });
@@ -39,6 +74,7 @@ if (section && grid && more && status) {
     const total = matchingCount(categories, filter);
     const count = shown.filter(Boolean).length;
     grid.toggleAttribute('data-cut', count < total);
+    if (count >= total) fitLastRow(items.filter((li) => !li.hidden));
     more.hidden = count >= total;
     if (announce) status.textContent = statusText(count, total, filter);
   };

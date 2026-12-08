@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** Photo categories in the order their buttons appear. Add one here to offer a new category. */
-export const PHOTO_CATEGORIES = ['Travel', 'Product', 'Events'] as const;
+export const PHOTO_CATEGORIES = ['Travel', 'Portraits', 'Sports', 'Food'] as const;
 export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
 
 /** Rows of photos shown before "Show more", and how many more rows each press adds (owner's choice, 7 Dec 2026). */
@@ -98,6 +98,22 @@ export function withinRows(tops: readonly (number | null)[], rows: number): bool
   );
   const cutoff = rowTops[rows];
   return tops.map((t) => t !== null && (cutoff === undefined || Math.round(t) < cutoff));
+}
+
+/**
+ * How to lay out the last row once every photo shows. Left alone, its photos keep their starting
+ * height, shorter than the full rows above. Instead, give them the height of the row above
+ * ('match'), or stretch them across the width ('stretch') when that height would already fill or
+ * nearly fill the row. `ratios` are the last row's width-to-height ratios.
+ */
+export function lastRowFit(
+  ratios: readonly number[],
+  rowHeight: number,
+  gap: number,
+  width: number,
+): 'match' | 'stretch' {
+  const needed = ratios.reduce((sum, r) => sum + r * rowHeight, 0) + gap * (ratios.length - 1);
+  return needed >= width * 0.85 ? 'stretch' : 'match';
 }
 
 /** How many photos match a filter in all, so the page knows whether "Show more" is needed. */

@@ -24,7 +24,7 @@ test.describe('photographs', () => {
     expect(ids.indexOf('photos')).toBe(ids.indexOf('work') + 1);
     await expect(page.locator('header a[href="#photos"]')).toHaveText('Photos');
     const filters = page.locator('[data-filters] button');
-    await expect(filters).toHaveText(['All', 'Travel', 'Product', 'Events']);
+    await expect(filters).toHaveText(['All', 'Travel', 'Portraits', 'Sports', 'Food']);
     await expect(filters.first()).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -61,8 +61,8 @@ test.describe('photographs', () => {
 
   test('a category button shows only that category', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Product', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Product', exact: true })).toHaveAttribute(
+    await page.getByRole('button', { name: 'Sports', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Sports', exact: true })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -70,8 +70,8 @@ test.describe('photographs', () => {
       li.map((e) => (e as HTMLElement).dataset['category']),
     );
     expect(categories.length).toBeGreaterThan(0);
-    expect(new Set(categories)).toEqual(new Set(['Product']));
-    await expect(page.locator('[data-status]')).toContainText('product photo');
+    expect(new Set(categories)).toEqual(new Set(['Sports']));
+    await expect(page.locator('[data-status]')).toContainText('sports photo');
   });
 
   test('rows fill the width without overlap, and keep each photo’s shape', async ({ page }) => {
@@ -98,6 +98,31 @@ test.describe('photographs', () => {
           b.bottom <= a.top + 0.5;
         expect(apart).toBe(true);
       }
+    }
+  });
+
+  test('with every photo shown, the last row lines up with the rows above', async ({ page }) => {
+    await page.goto('/');
+    for (const name of ['Sports', 'Food', 'Portraits']) {
+      await page.getByRole('button', { name, exact: true }).click();
+      while (await page.getByRole('button', { name: 'Show more' }).isVisible())
+        await page.getByRole('button', { name: 'Show more' }).click();
+      const boxes = await shown(page).evaluateAll((li) =>
+        li.map((e) => e.getBoundingClientRect().toJSON() as DOMRect),
+      );
+      const grid = await page
+        .locator('[data-grid]')
+        .evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+      const tops = [...new Set(boxes.map((b) => Math.round(b.top)))].sort((a, b) => a - b);
+      if (tops.length < 2) continue;
+      const row = (t: number | undefined) => boxes.filter((b) => Math.round(b.top) === t);
+      const last = row(tops.at(-1));
+      const above = row(tops.at(-2));
+      // Starts at the left edge, stays inside the grid, and is as tall as the row above.
+      expect(Math.abs(Math.min(...last.map((b) => b.left)) - grid.left)).toBeLessThanOrEqual(2);
+      expect(Math.max(...last.map((b) => b.right))).toBeLessThanOrEqual(grid.right + 1);
+      for (const b of last)
+        expect(Math.abs(b.height - (above[0]?.height ?? 0)) / b.height).toBeLessThan(0.35);
     }
   });
 

@@ -11,6 +11,7 @@ import {
   stepIndex,
   visiblePhotos,
   withinRows,
+  lastRowFit,
 } from '../../src/lib/photos';
 import { photosInput } from '../../src/data/photos';
 import { imageFiles } from '../../src/data/media';
@@ -33,18 +34,19 @@ describe('photo data', () => {
   });
 
   it('lists only the categories that have photos, in button order', () => {
-    expect(categoriesIn([{ category: 'Events' }, { category: 'Travel' }])).toEqual([
+    expect(categoriesIn([{ category: 'Food' }, { category: 'Travel' }])).toEqual([
       'Travel',
-      'Events',
+      'Food',
     ]);
     expect(categoriesIn([])).toEqual([]);
-    expect(PHOTO_CATEGORIES).toEqual(['Travel', 'Product', 'Events']);
+    expect(PHOTO_CATEGORIES).toEqual(['Travel', 'Portraits', 'Sports', 'Food']);
   });
 
-  it('ships with every listed file present and still marked as placeholders', () => {
+  it('ships with every listed file present and no placeholders left', () => {
     const files = imageFiles('photos');
     for (const p of photosInput.photos) expect(files).toContain(p.file.split('/').pop());
-    expect(loadPhotos(photosInput, false).placeholder).toBe(true);
+    expect(() => loadPhotos(photosInput, true)).not.toThrow();
+    expect(new Set(photosInput.photos.map((p) => p.category)).size).toBe(4);
     expect(photosInput.photos.length).toBeGreaterThan(12);
   });
 });
@@ -67,11 +69,11 @@ describe('photo frames', () => {
 });
 
 describe('filter and show more', () => {
-  const cats = ['Travel', 'Product', 'Travel', 'Events', 'Travel'];
+  const cats = ['Travel', 'Sports', 'Travel', 'Food', 'Travel'];
   it('shows the first matches up to the limit', () => {
     expect(visiblePhotos(cats, 'All', 3)).toEqual([true, true, true, false, false]);
     expect(visiblePhotos(cats, 'Travel', 2)).toEqual([true, false, true, false, false]);
-    expect(visiblePhotos(cats, 'Events', 12)).toEqual([false, false, false, true, false]);
+    expect(visiblePhotos(cats, 'Food', 12)).toEqual([false, false, false, true, false]);
   });
   it('keeps whole rows: two at first', () => {
     expect(PHOTO_ROWS).toBe(2);
@@ -90,12 +92,22 @@ describe('filter and show more', () => {
   it('describes what is shown', () => {
     expect(statusText(12, 20, 'All')).toBe('Showing 12 of 20 photos');
     expect(statusText(3, 3, 'Travel')).toBe('Showing 3 travel photos');
-    expect(statusText(1, 1, 'Events')).toBe('Showing 1 events photo');
+    expect(statusText(1, 1, 'Food')).toBe('Showing 1 food photo');
   });
   it('steps through photos in the viewer, wrapping round', () => {
     expect(stepIndex(0, 1, 3)).toBe(1);
     expect(stepIndex(2, 1, 3)).toBe(0);
     expect(stepIndex(0, -1, 3)).toBe(2);
     expect(stepIndex(0, 1, 0)).toBe(0);
+  });
+});
+
+describe('last row fit', () => {
+  it('matches the row above unless that height would nearly fill the width', () => {
+    // One 3:2 photo at 200 px high is 300 px wide: far short of 1000.
+    expect(lastRowFit([1.5], 200, 10, 1000)).toBe('match');
+    // Three 3:2 photos: 900 + 20 gap = 920, over 85% of 1000.
+    expect(lastRowFit([1.5, 1.5, 1.5], 200, 10, 1000)).toBe('stretch');
+    expect(lastRowFit([1.5, 1.5], 200, 10, 1000)).toBe('match');
   });
 });
