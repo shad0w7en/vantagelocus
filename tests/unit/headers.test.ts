@@ -67,9 +67,9 @@ describe('one host for search engines', () => {
   it('permanently redirects www to the bare domain, keeping the path', () => {
     const www = config.redirects.find((r) => r.has?.some((h) => h.value === 'www.vantagelocus.in'));
     expect(www).toEqual({
-      source: '/:path*',
+      source: '/(.*)',
       has: [{ type: 'host', value: 'www.vantagelocus.in' }],
-      destination: 'https://vantagelocus.in/:path*',
+      destination: 'https://vantagelocus.in/$1',
       permanent: true,
     });
   });

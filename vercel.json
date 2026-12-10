@@ -5,9 +5,9 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.vantagelocus.in" }],
-      "destination": "https://vantagelocus.in/:path*",
+      "destination": "https://vantagelocus.in/$1",
       "permanent": true
     }
   ],
