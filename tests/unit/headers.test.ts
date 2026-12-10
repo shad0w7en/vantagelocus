@@ -9,6 +9,12 @@ interface VercelConfig {
   buildCommand: string;
   outputDirectory: string;
   headers: HeaderRule[];
+  redirects: {
+    source: string;
+    has?: { type: string; value: string }[];
+    destination: string;
+    permanent: boolean;
+  }[];
 }
 
 const config = JSON.parse(
@@ -54,5 +60,17 @@ describe('security headers (every path)', () => {
   });
   it('caches hashed build assets for a year', () => {
     expect(rule('/_astro/(.*)').get('cache-control')).toBe('public, max-age=31536000, immutable');
+  });
+});
+
+describe('one host for search engines', () => {
+  it('permanently redirects www to the bare domain, keeping the path', () => {
+    const www = config.redirects.find((r) => r.has?.some((h) => h.value === 'www.vantagelocus.in'));
+    expect(www).toEqual({
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.vantagelocus.in' }],
+      destination: 'https://vantagelocus.in/:path*',
+      permanent: true,
+    });
   });
 });

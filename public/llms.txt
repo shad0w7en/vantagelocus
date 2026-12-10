@@ -1,0 +1,19 @@
+# Vantage Locus
+
+> Vantage Locus is the portfolio of Uttam Yadav, a photographer and filmmaker based in Delhi, India, available pan-India. Tagline: "Your Story, Our Lens."
+
+The site is a single page with his films, his photographs, a short About section in his own words and a contact section. He edits every photo and film himself.
+
+- Films: spec ads, travel and sport films, each playable in full on the page.
+- Photographs: travel, portraits, sports and food.
+- Enquiries: through the form on the page, by email or on Instagram.
+
+## Pages
+
+- [Portfolio](https://vantagelocus.in/): films, photographs, About and contact
+
+## Contact and profiles
+
+- Email: uttamyadav2403@gmail.com
+- [Instagram](https://www.instagram.com/vantage_locus/)
+- [YouTube](https://www.youtube.com/@uttamyadav-np6cl)

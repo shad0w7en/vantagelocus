@@ -10,7 +10,7 @@ import '../styles/base.css';
 import cormorantLatin from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
 import poppinsLatin from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import { SITE } from '../lib/site';
-import { jsonLdScript, personJsonLd } from '../lib/jsonld';
+import { jsonLdScript, siteJsonLd } from '../lib/jsonld';
 import Analytics from '@vercel/analytics/astro';
 
 interface Props {
@@ -32,7 +32,12 @@ const ogImage = new URL('/og-image.png', SITE.url).href;
     <meta name="theme-color" content="#0e232d" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+    <meta name="author" content={SITE.person} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline src="/init.js"></script>
@@ -49,7 +54,15 @@ const ogImage = new URL('/og-image.png', SITE.url).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${SITE.name}. ${SITE.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={jsonLdScript(personJsonLd(SITE))} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {!noindex && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={jsonLdScript(siteJsonLd(SITE, description))}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">
