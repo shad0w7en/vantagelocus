@@ -11,6 +11,7 @@ import cormorantLatin from '@fontsource/cormorant-garamond/files/cormorant-garam
 import poppinsLatin from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import { SITE } from '../lib/site';
 import { jsonLdScript, personJsonLd } from '../lib/jsonld';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -55,5 +56,6 @@ const ogImage = new URL('/og-image.png', SITE.url).href;
       Skip to content
     </a>
     <slot />
+    <Analytics />
   </body>
 </html>

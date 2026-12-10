@@ -9,6 +9,12 @@ test.describe('shell page', () => {
       if (m.type() === 'error') errors.push(m.text());
     });
     page.on('pageerror', (e) => errors.push(e.message));
+    // Vercel serves the Web Analytics script only on deployments; stand in for it locally.
+    let analyticsRequested = false;
+    await page.route('**/_vercel/insights/script.js', (route) => {
+      analyticsRequested = true;
+      return route.fulfill({ contentType: 'text/javascript', body: '' });
+    });
 
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
@@ -16,6 +22,7 @@ test.describe('shell page', () => {
     await expect(page).toHaveTitle(/Uttam Yadav.*Vantage Locus/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uttam Yadav');
     await expect(page.locator('main#main')).toBeVisible();
+    await expect.poll(() => analyticsRequested).toBe(true);
     expect(errors).toEqual([]);
   });
 

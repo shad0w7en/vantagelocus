@@ -70,3 +70,7 @@
 - **Zoom hover** (owner's choice, 7 Dec 2026): replaces "hover changes only the brightness". The zoom is a transform on the image inside a frame with `overflow: hidden`, so layout never shifts and nothing overlaps; the caption over the picture is `aria-hidden` because the button already carries the title.
 - **Photographs section** (owner's choice, 7 Dec 2026): replaces the style strip. Justified rows are pure CSS (flex-grow in proportion to each photo's shape); the CSP forbids inline styles, so each photo gets the class of the nearest of eight common shapes (`shapeFor` in `src/lib/photos.ts`) rather than its exact ratio. Each photo is a link to its large WebP (made by `getImage` at up to 2400 px), so it opens without JavaScript; the script turns the link into a viewer dialog and adds the category buttons and "Show more". No lightbox library.
 - **"Photographer & Filmmaker"** (owner's choice, 7 Dec 2026): reverses the earlier "Filmmaker" only, now that photos have a section.
+
+## 10 Dec 2026, analytics
+
+- **Vercel Web Analytics** (owner's request): `@vercel/analytics` `<Analytics />` in `src/layouts/Base.astro`. It sets no cookies and loads `/_vercel/insights/script.js` from the site's own domain, so the Content-Security-Policy (`script-src 'self'`, `connect-src 'self'`) needed no change. Astro bundles its script into an external file, so no inline script is added. Data appears only on Vercel deployments, not in local dev or preview.
