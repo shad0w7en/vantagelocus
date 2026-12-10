@@ -15,8 +15,9 @@ Reference skills, highest priority first. The project's own rules (this file, th
 1. `skills/frontend-design` and `skills/webapp-testing` (anthropics/skills, 205k stars).
 2. `skills/design-md/vercel/DESIGN.md` (VoltAgent/awesome-design-md, 136k): an example of a complete design spec. Use its structure, not its look (white canvas, Geist, mesh gradients).
 3. `skills/taste-skill` (Leonxlnx/taste-skill, 126k): copy, layout and motion rules. Trimmed to SKILL.md plus the copy, layout and motion references; its scripts, assets and checker were removed, so ignore the steps that run them, its business-kind table (it would forbid our dark page), stock-photo stand-ins and phone bar.
-4. `skills/playwright-cli` (microsoft/playwright-cli, 16k): interactive browser checks with `playwright-cli` (install with `npm i -g @playwright/cli`). Supplements the Playwright test suite.
-5. `skills/image-to-code` (Leonxlnx/imagegen-skills, 140): hero minimalism, anti-clutter and how to analyse a reference image. Ignore its "generate images first, then code" order; the design plan gate comes first.
+4. `skills/marketingskills` (coreyhaines31/marketingskills, 65.6k, counted 10 Dec 2026): SEO. Only `seo-audit` (technical and on-page audit), `schema` (structured data) and `ai-seo` (AI search, `llms.txt`) were copied. Ignore its product-marketing context file, its paid tools and its evals. Its local-SEO advice to publish a phone number or address does not apply here.
+5. `skills/playwright-cli` (microsoft/playwright-cli, 16k): interactive browser checks with `playwright-cli` (install with `npm i -g @playwright/cli`). Supplements the Playwright test suite.
+6. `skills/image-to-code` (Leonxlnx/imagegen-skills, 140): hero minimalism, anti-clutter and how to analyse a reference image. Ignore its "generate images first, then code" order; the design plan gate comes first.
 
 Rules that always apply (updated 7 Dec 2026):
 
