@@ -50,11 +50,11 @@ Domain: `vantagelocus.in` is registered at Hostinger. Add the domain in Vercel (
 ## Good to know
 
 - Night is the default theme regardless of the visitor's device setting. The theme menu (header, right) offers Night, Night amber, Night mono and Day, and remembers the choice on that device.
-- No cookies or trackers. Visits are counted with Vercel Web Analytics (cookie-less, no personal data, served from the site's own domain); see the numbers in Vercel under Project > Analytics. The YouTube player loads only after a visitor clicks a film, from the privacy-friendly youtube-nocookie domain.
+- No cookies or trackers. Visits are counted with Vercel Web Analytics (cookie-less, no personal data, served from the site's own domain); see the numbers in Vercel under Project > Analytics. YouTube is loaded from the privacy-friendly youtube-nocookie domain: the hero background video after the page has loaded (not for visitors who ask for reduced motion or less data), and a film's player only after a visitor clicks it.
 - Structured data lists the person only. Per-film video data is left out because it needs upload dates.
 - Browser scripts (player, theme, header) are tested in the browser suite rather than counted in unit coverage.
 - Scripts are never inlined, because the security policy allows only script files; the build fails if one slips in.
 
 ## Still needed from you
 
-Review the drafted film titles and descriptions in `src/data/projects.ts`; an Instagram reel or post link for each film that has one; photos for the Photographs section; About text.
+Review the drafted film titles and descriptions in `src/data/projects.ts`; an Instagram reel or post link for each film that has one.

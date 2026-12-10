@@ -71,6 +71,7 @@ export function projectHash(slug: string): string {
 /** Returns the slug from a `#work/<slug>` hash, or null if the hash is not a project link. */
 export function parseProjectHash(hash: string): string | null {
   if (!hash.startsWith(HASH_PREFIX)) return null;
-  const slug = decodeURIComponent(hash.slice(HASH_PREFIX.length));
+  // No decoding: a valid slug has no escapes, and a malformed escape would throw.
+  const slug = hash.slice(HASH_PREFIX.length);
   return isValidSlug(slug) ? slug : null;
 }

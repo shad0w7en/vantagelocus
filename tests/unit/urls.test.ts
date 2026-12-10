@@ -70,6 +70,9 @@ describe('project hash routing', () => {
     expect(parseProjectHash('#work/Not A Slug')).toBeNull();
     expect(parseProjectHash('#work/')).toBeNull();
   });
+  it('ignores a malformed escape instead of throwing', () => {
+    expect(parseProjectHash('#work/%E0%A4%A')).toBeNull();
+  });
   it('refuses to build a hash from an invalid slug', () => {
     expect(() => projectHash('Bad Slug')).toThrow(/slug/i);
   });
