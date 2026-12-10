@@ -12,6 +12,7 @@ import poppinsLatin from '@fontsource/poppins/files/poppins-latin-400-normal.wof
 import { SITE } from '../lib/site';
 import { jsonLdScript, siteJsonLd } from '../lib/jsonld';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -70,5 +71,6 @@ const ogImage = new URL('/og-image.png', SITE.url).href;
     </a>
     <slot />
     <Analytics />
+    <SpeedInsights />
   </body>
 </html>
